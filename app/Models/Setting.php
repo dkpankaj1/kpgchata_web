@@ -11,7 +11,6 @@ class Setting extends Model
 
     protected $fillable = [
         'site_name',
-        'site_title',
         'logo',
         'favicon',
         'email',
@@ -20,6 +19,9 @@ class Setting extends Model
         'office_hour',
         'working_hours',
         'our_location',
+        'meta_title',
+        'meta_description',
+        'meta_keyword',
     ];
 
     public function getLogoUrlAttribute()

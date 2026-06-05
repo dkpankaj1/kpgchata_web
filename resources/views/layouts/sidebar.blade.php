@@ -1,95 +1,176 @@
-<li><a class="app-menu__item" href="{{route('admin.dashboard')}}"><i class="app-menu__icon fa fa-dashboard"></i><span class="app-menu__label">Dashboard</span></a></li>
-<li><a class="app-menu__item" href="{{route('admin.registration.index')}}"><i class="app-menu__icon fa fa-users"></i><span class="app-menu__label">Admission Registration</span></a></li>
-<li><a class="app-menu__item" href="{{route('admin.notice.index')}}"><i class="app-menu__icon fa fa-info-circle"></i><span class="app-menu__label"> Notice Board</span></a></li>
-<li><a class="app-menu__item" href="{{route('admin.event.index')}}"><i class="app-menu__icon fa fa-calendar-check-o"></i><span class="app-menu__label"> Event Manager</span></a></li>
-
-@canany(['homepage_access','image_slider_access','best_student_access','fect_access','testmonial_access'])
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa  fa-home"></i><span class="app-menu__label"> Homepage Section</span><i class="treeview-indicator fa fa-angle-right"></i></a>
-    <ul class="treeview-menu">
-        @can('homepage_access')
-        <li><a class="treeview-item" href="{{route('admin.homepage.index')}}"><i class="icon fa fa-circle-o"></i> Homepage Element</a></li>
-        @endcan
-
-        @can('image_slider_access')
-        <li><a class="treeview-item" href="{{route('admin.image-slider.index')}}"><i class="icon fa fa-circle-o"></i> Image Slider</a></li>
-        @endcan
-
-        @can('homepage_intro_access')
-        <li><a class="treeview-item" href="{{route('admin.homepage-intro.edit')}}"><i class="icon fa fa-circle-o"></i> Homepage Intro</a></li>
-        @endcan
-
-        @can('best_student_access')
-        <li><a class="treeview-item" href="{{route('admin.best-student.index')}}"><i class="icon fa fa-circle-o"></i> Our Best Student</a></li>
-        @endcan
-
-        @can('fect_access')
-        <li><a class="treeview-item" href="{{route('admin.fects.index')}}"><i class="icon fa fa-circle-o"></i> Fact</a></li>
-        @endcan
-
-        @can('testmonial_access')
-        <li><a class="treeview-item" href="{{route('admin.testmonial.index')}}"><i class="icon fa fa-circle-o"></i> Testimonial</a></li>
-        @endcan
-    </ul>
+<li>
+    <a class="app-menu__item" href="{{ route('admin.dashboard') }}">
+        <i class="app-menu__icon fa fa-dashboard"></i>
+        <span class="app-menu__label">Dashboard</span>
+    </a>
 </li>
-@endcanany
-
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-info-circle"></i><span class="app-menu__label"> About page Section</span><i class="treeview-indicator fa fa-angle-right"></i></a>
-    <ul class="treeview-menu">
-        <li><a class="treeview-item" href="{{route('admin.about-us.edit')}}"><i class="icon fa fa-circle-o"></i> About Us</a></li>
-        <li><a class="treeview-item" href="{{route('admin.desk.index')}}"><i class="icon fa fa-circle-o"></i> Desk's</a></li>
-        <li><a class="treeview-item" href="{{route('admin.academy-rule.edit')}}"><i class="icon fa fa-circle-o"></i> Academe Rules</a></li>
-    </ul>
+<li>
+    <a class="app-menu__item" href="{{ route('admin.registration.index') }}">
+        <i class="app-menu__icon fa fa-users"></i>
+        <span class="app-menu__label">Admission Registration</span>
+    </a>
+</li>
+<li>
+    <a class="app-menu__item" href="{{ route('admin.notice.index') }}">
+        <i class="app-menu__icon fa fa-info-circle"></i>
+        <span class="app-menu__label">Notice Board</span>
+    </a>
+</li>
+<li>
+    <a class="app-menu__item" href="{{ route('admin.event.index') }}">
+        <i class="app-menu__icon fa fa-calendar-check-o"></i>
+        <span class="app-menu__label">Event Manager</span>
+    </a>
 </li>
 
-@canany(['gallery_access','gallery_images_access'])
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-picture-o"></i><span class="app-menu__label"> Image Gallery</span><i class="treeview-indicator fa fa-angle-right"></i></a>
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-home"></i>
+        <span class="app-menu__label">Homepage Section</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
     <ul class="treeview-menu">
-        @can('gallery_access')
-        <li><a class="treeview-item" href="{{route('admin.gallery.index')}}"><i class="icon fa fa-circle-o"></i>Gallery</a></li>
-        @endcan
-        @can('gallery_images_access')
-        <li><a class="treeview-item" href="{{route('admin.gallery-images.index')}}"><i class="icon fa fa-circle-o"></i> Images</a></li>
-        @endcan
-    </ul>
-</li>
-@endcanany
-
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-university"></i><span class="app-menu__label"> Acadene Section</span><i class="treeview-indicator fa fa-angle-right"></i></a>
-    <ul class="treeview-menu">
-        <li><a class="treeview-item" href="{{route('admin.faculty.index')}}"><i class="icon fa fa-circle-o"></i> Faculty</a></li>
-        <li><a class="treeview-item" href="{{route('admin.prospectus.index')}}"><i class="icon fa fa-circle-o"></i> Prospectus</a></li>
-    </ul>
-</li>
-
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-envelope"></i><span class="app-menu__label">Contect Us Section</span><i class="treeview-indicator fa fa-angle-right"></i></a>
-    <ul class="treeview-menu">
-        <li><a class="treeview-item" href="{{route('admin.query')}}"><i class="icon fa fa-circle-o"></i>Query</a></li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.homepage.index') }}">
+                <i class="icon fa fa-circle-o"></i> Homepage Element
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.image-slider.index') }}">
+                <i class="icon fa fa-circle-o"></i> Image Slider
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.homepage-intro.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Homepage Intro
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.best-student.index') }}">
+                <i class="icon fa fa-circle-o"></i> Our Best Student
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.fects.index') }}">
+                <i class="icon fa fa-circle-o"></i> Fact
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.testmonial.index') }}">
+                <i class="icon fa fa-circle-o"></i> Testimonial
+            </a>
+        </li>
     </ul>
 </li>
 
-@canany(['general_setting_access','seo_setting_access'])
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-cogs"></i><span class="app-menu__label">Setting</span><i class="treeview-indicator fa fa-angle-right"></i></a>
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-info-circle"></i>
+        <span class="app-menu__label">About page Section</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
     <ul class="treeview-menu">
-        @can('general_setting_access')
-        <li><a class="treeview-item" href="{{route('admin.general-setting.index')}}"><i class="icon fa fa-circle-o"></i>General</a></li>
-        @endcan
+        <li>
+            <a class="treeview-item" href="{{ route('admin.about-us.edit') }}">
+                <i class="icon fa fa-circle-o"></i> About Us
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.desk.index') }}">
+                <i class="icon fa fa-circle-o"></i> Desk's
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.academy-rule.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Academe Rules
+            </a>
+        </li>
     </ul>
 </li>
-@endcanany
 
-@canany(['permission_access','role_access','user_access'])
-<li class="treeview"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-edit"></i><span class="app-menu__label">{{__('User Management')}}</span><i class="treeview-indicator fa fa-angle-right"></i></a>
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-picture-o"></i>
+        <span class="app-menu__label">Image Gallery</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
     <ul class="treeview-menu">
-        @can('permission_access')
-        <li><a class="treeview-item" href="{{route('admin.permission.index')}}"><i class="icon fa fa-circle-o"></i>{{__('Permissions')}}</a></li>
-        @endcan
-        @can('role_access')
-        <li><a class="treeview-item" href="{{route('admin.roles.index')}}"><i class="icon fa fa-circle-o"></i>{{__('Roles')}}</a></li>
-        @endcan
-        @can('user_access')
-        <li><a class="treeview-item" href="{{route('admin.user.index')}}"><i class="icon fa fa-circle-o"></i>{{__('Users')}}</a></li>
-        @endcan
+        <li>
+            <a class="treeview-item" href="{{ route('admin.gallery.index') }}">
+                <i class="icon fa fa-circle-o"></i> Gallery
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.gallery-images.index') }}">
+                <i class="icon fa fa-circle-o"></i> Images
+            </a>
+        </li>
     </ul>
 </li>
-@endcanany
 
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-university"></i>
+        <span class="app-menu__label">Acadene Section</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
+    <ul class="treeview-menu">
+        <li>
+            <a class="treeview-item" href="{{ route('admin.faculty.index') }}">
+                <i class="icon fa fa-circle-o"></i> Faculty
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.prospectus.index') }}">
+                <i class="icon fa fa-circle-o"></i> Prospectus
+            </a>
+        </li>
+    </ul>
+</li>
+
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-envelope"></i>
+        <span class="app-menu__label">Contect Us Section</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
+    <ul class="treeview-menu">
+        <li>
+            <a class="treeview-item" href="{{ route('admin.query') }}">
+                <i class="icon fa fa-circle-o"></i> Query
+            </a>
+        </li>
+    </ul>
+</li>
+
+<li>
+    <a class="app-menu__item" href="{{ route('admin.setting.edit') }}">
+        <i class="app-menu__icon fa fa-cogs"></i>
+        <span class="app-menu__label">Setting</span>
+    </a>
+</li>
+
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-edit"></i>
+        <span class="app-menu__label">{{ __('User Management') }}</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
+    <ul class="treeview-menu">
+        <li>
+            <a class="treeview-item" href="{{ route('admin.permission.index') }}">
+                <i class="icon fa fa-circle-o"></i> {{ __('Permissions') }}
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.roles.index') }}">
+                <i class="icon fa fa-circle-o"></i> {{ __('Roles') }}
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.user.index') }}">
+                <i class="icon fa fa-circle-o"></i> {{ __('Users') }}
+            </a>
+        </li>
+    </ul>
+</li>

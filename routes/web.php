@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\HomePageIntroController;
 use App\Http\Controllers\Admin\ImageSliderController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProspectusController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TestminialController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\StudentRegistrationController;
@@ -145,7 +146,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::delete('/notice/{notice}/media', [NoticeBoardController::class, 'destroy_media'])->name('notice.destroy.media');
     Route::resource('/notice', NoticeBoardController::class);
 
-
+    Route::get('setting', [SettingController::class, 'edit'])->name('setting.edit');
+    Route::put('setting', [SettingController::class, 'update'])->name('setting.update');
 
     Route::resource('/prospectus', ProspectusController::class);
 

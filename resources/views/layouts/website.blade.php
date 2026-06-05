@@ -4,45 +4,31 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="keywords" content="HTML5 Template" />
-    <meta name="description" content="Altech  IT Sollutions and Services HTML Template" />
-    <meta name="author" content="https://www.themetechmount.com/" />
+    <meta name="keywords" content="{{ $setting->meta_keyword }}" />
+    <meta name="description" content="{{ $setting->meta_description }}" />
+    <meta name="author" content="https://www.dipankarwebdev.co.in/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <title>{{ strip_tags($site_title['body']) }}</title>
+    <title>{{ $setting->site_name }} | {{ $setting->meta_title }}</title>
 
-    <!-- favicon icon -->
-    <link rel="shortcut icon" href="{{ asset('assets/website/images/favicon.png') }}" />
+    <link rel="shortcut icon" href="{{ $setting->favicon_url }}" />
 
-    <!-- bootstrap -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/bootstrap.min.css') }}" />
-
-    <!-- animate -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/animate.css') }}" />
-
-    <!-- owl-carousel -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/owl.carousel.css') }}">
-
     <!-- fontawesome -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/font-awesome.css') }}" />
-
     <!-- themify -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/themify-icons.css') }}" />
-
     <!-- flaticon -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/flaticon.cs') }}s" />
-
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/flaticon.css') }}" />
     <!-- prettyphoto -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/prettyPhoto.cs') }}s">
-
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/prettyPhoto.css') }}">
     <!-- shortcodes -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/shortcodes.css') }}" />
-
     <!-- main -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/main.css') }}" />
-
     <!-- responsive -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/responsive.css') }}" />
-
     <style>
         .bg-main {
             background-color: #1e2637;
@@ -71,17 +57,12 @@
             }
         }
     </style>
-
     @yield('page-css')
-
-
 </head>
 
 <body>
-
     <!--page start-->
     <div class="page">
-
         <!-- preloader start -->
         <div id="preloader">
             <div id="status">&nbsp;</div>
@@ -101,16 +82,16 @@
                                 <div class="col-12">
                                     <div class="ttm-topbar-content">
                                         <ul class="top-contact text-left">
-                                            <li><i class="fa fa-map-marker"></i>{{ strip_tags($our_location['body']) }}
+                                            <li><i class="fa fa-map-marker"></i>{{ $setting->address }}
                                             </li>
                                             <li><i class="fa fa-envelope-o"></i><a
-                                                    href="mailto:{{ strip_tags($us_support['body']) }}">{{ strip_tags($us_support['body']) }}</a>
+                                                    href="mailto:{{ $setting->email }}">{{ $setting->email }}</a>
                                             </li>
                                         </ul>
                                         <div class="topbar-right text-right">
                                             <ul class="top-contact">
                                                 <li><i class="fa fa-clock-o"></i>
-                                                    {{ strip_tags($office_hours['body']) }}
+                                                    {{ $setting->office_hour }}
                                                 </li>
                                             </ul>
                                             <div class="ttm-social-links-wrapper list-inline">
@@ -149,8 +130,7 @@
                                         <div class="site-branding">
                                             <a class="home-link" href="/" title="Altech" rel="home">
                                                 <img id="logo-img" class="img-center" style="max-width:550px"
-                                                    src="{{ $main_logo->getFirstMediaUrl('generalsetting') }}"
-                                                    alt="logo">
+                                                    src="{{ $setting->logo_url }}" alt="logo">
                                             </a>
                                         </div><!-- site-branding end -->
 
@@ -162,7 +142,7 @@
                                                 <div class="widget_content">
                                                     <h5 class="widget_title">24 Us Support</h5>
                                                     <p class="widget_desc"><a
-                                                            href="mailto:info@example.com">{{ strip_tags($us_support['body']) }}</a>
+                                                            href="mailto:{{ $setting->email }}">{{ $setting->email }}</a>
                                                     </p>
                                                 </div>
                                             </div>
@@ -174,7 +154,7 @@
                                                 <div class="widget_icon"><i class="flaticon-global-1"></i></div>
                                                 <div class="widget_content">
                                                     <h5 class="widget_title">Our Location</h5>
-                                                    <p class="widget_desc">{{ strip_tags($our_location['body']) }}</p>
+                                                    <p class="widget_desc">{{ $setting->address }}</p>
                                                 </div>
                                             </div>
                                             <!-- widget-info end -->
@@ -278,7 +258,7 @@
         {{ $slot }}
 
         <!--footer start-->
-        <footer class="footer widget-footer clearfix">
+        <footer class="footer widget-footer clearfix" style="background-color: #1e2637">
             <div class="second-footer ttm-textcolor-white bg-img2">
                 <div class="container">
                     <div class="row">
@@ -331,21 +311,15 @@
             </div>
             <div class="bottom-footer-text ttm-bgcolor-darkgrey ttm-textcolor-white">
                 <div class="container">
-                    <div class="row copyright">
-                        <div class="col-md-6">
-                            <div class="">
-                                <span>
-                                    Copyright © <span id="year"></span>&nbsp;TechWizi | Developed by
-                                    <a href="https://github.com/dkpankaj1" target="_blank">Dipankar Kumar Pankaj</a>
-                                </span>
-                            </div>
+                    <div class="row copyright justify-content-center">
+                        <div class="col-6 text-center">
+                            <span>
+                                Copyright © <span id="year"></span>&nbsp;{{ $setting->site_name }}| Developed by
+                                <a href="https://dipankarwebdev.co.in" target="_blank">Dipankar Kumar Pankaj</a>
+                            </span>
+
                         </div>
-                        <div class="col-md-6">
-                            <div class="text-md-right res-767-mt-10">
-                                <div class="d-lg-inline-flex">
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
