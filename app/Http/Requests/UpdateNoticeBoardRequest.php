@@ -3,20 +3,15 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
 class UpdateNoticeBoardRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
-       abort_if(Gate::denies('notice_board_edit'),Response::HTTP_FORBIDDEN,'403 forbidden');
         return true;
     }
 
@@ -39,7 +34,7 @@ class UpdateNoticeBoardRequest extends FormRequest
             "slug"      => "unique:notice_boards,slug:id",
             "body"      => "required",
             "publish"   => "nullable",
-            "pdf"       =>"nullable|mimes:pdf|max:10000"
+            "pdf"       => "nullable|mimes:pdf|max:10000"
         ];
     }
 }

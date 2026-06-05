@@ -29,6 +29,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/main.css') }}" />
     <!-- responsive -->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/responsive.css') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/custom-breadcrumb.css') }}" />
     <style>
         .bg-main {
             background-color: #1e2637;
@@ -258,7 +259,7 @@
         {{ $slot }}
 
         <!--footer start-->
-        <footer class="footer widget-footer clearfix" style="background-color: #1e2637">
+        <footer class="footer widget-footer clearfix" style="background-color: #222c40">
             <div class="second-footer ttm-textcolor-white bg-img2">
                 <div class="container">
                     <div class="row">

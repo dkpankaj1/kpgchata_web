@@ -36,12 +36,12 @@ class WebsiteController extends Controller
     }
     public function academyCalender()
     {
-        return view('website.calender',['calender' => GeneralSetting::where('slug', 'academy-calender')->first()]);
+        return view('website.calender', ['calender' => GeneralSetting::where('slug', 'academy-calender')->first()]);
     }
 
     public function academyTour()
     {
-        return view('website.tour',['tour' => GeneralSetting::where('slug', 'academy-tour')->first()]);
+        return view('website.tour', ['tour' => GeneralSetting::where('slug', 'academy-tour')->first()]);
     }
 
 
@@ -84,11 +84,13 @@ class WebsiteController extends Controller
         return view('website.events-single', ['event' => $event]);
     }
 
-    public function faculty(){
+    public function faculty()
+    {
         return view('website.faculty', ['facultys' => Faculty::latest()->paginate(6)]);
     }
 
-    public function facultyShow(Faculty $faculty){
+    public function facultyShow(Faculty $faculty)
+    {
         return view('website.facultyShow', ['faculty' => $faculty]);
     }
 
@@ -103,7 +105,7 @@ class WebsiteController extends Controller
         $data['bestStudents']   = BestStudent::latest()->whereNotNull('publish')->get();
         $data['events']         = Event::latest()->whereNotNull('publish')->get();
         $data['fects']          = Fect::latest()->get();
-        $data['notices']        = NoticeBoard::latest()->whereNotNull('publish')->take(4)->get();
+        $data['notices']        = NoticeBoard::where('is_publish', true)->latest()->take(4)->get();
         $data['sliders']        = ImageSlider::whereNotNull('publish')->orderBy('order', 'asc')->get();
         $data['testmonials']    = Testmonial::all();
 
@@ -112,12 +114,21 @@ class WebsiteController extends Controller
 
     public function noticeBoard()
     {
-        return view('website.noticeBoard', ['notices' => NoticeBoard::latest()->whereNotNull('publish')->get()]);
+        return view('website.noticeBoard', ['notices' => NoticeBoard::where('is_publish', true)->latest()->get()]);
     }
 
     public function noticeBoardShow(NoticeBoard $notice)
     {
-        return view('website.noticeBoard-single', ['notice' => $notice]);
+        $recentNotices = NoticeBoard::where('is_publish', true)
+            ->where('id', '!=', $notice->id)
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('website.noticeBoard-single', [
+            'notice' => $notice,
+            'recentNotices' => $recentNotices,
+        ]);
     }
 
     public function prospectus()
@@ -191,15 +202,18 @@ class WebsiteController extends Controller
         }
     }
 
-    public function admissionProcess(){
-        return view('website.admission.process',['data' => GeneralSetting::where('slug', 'admission-process')->first()]);
+    public function admissionProcess()
+    {
+        return view('website.admission.process', ['data' => GeneralSetting::where('slug', 'admission-process')->first()]);
     }
 
-    public function feeStructure(){
-        return view('website.admission.fee',['data' => GeneralSetting::where('slug', 'fee-structure')->first()]);
+    public function feeStructure()
+    {
+        return view('website.admission.fee', ['data' => GeneralSetting::where('slug', 'fee-structure')->first()]);
     }
 
-    public function studentInstruction(){
-        return view('website.admission.instruction',['data' => GeneralSetting::where('slug', 'student-instruction')->first()]);
+    public function studentInstruction()
+    {
+        return view('website.admission.instruction', ['data' => GeneralSetting::where('slug', 'student-instruction')->first()]);
     }
 }

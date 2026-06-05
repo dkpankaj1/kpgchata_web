@@ -18,11 +18,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('body')->nullable();
-            $table->string('publish')->nullable()->default(NULL);
-            $table->unsignedBigInteger('user_id');
-
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->softDeletes();
+            $table->string('document')->nullable();
+            $table->boolean('is_publish')->default(false);
             $table->timestamps();
         });
     }

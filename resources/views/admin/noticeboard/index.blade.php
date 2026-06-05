@@ -1,88 +1,64 @@
 <x-app-layout>
-    @section('page-title','Notice Board')
-    @section('page-slug','Manage Notice Board')
+    @section('page-title', 'Notice Board')
+    @section('page-slug', 'Manage Notice Board')
 
-    <!-- data -->
     <div>
         <div class="tile">
-            <!-- <h3 class="tile-title">Condensed Table</h3> -->
-            <div class=" mb-3">
-                @can('notice_board_create')
-                <a href="{{route('admin.notice.create')}}" class="btn btn-primary">{{__('Create')}}</a>
-                @endcan
+            <div class="mb-3">
+                <a href="{{ route('admin.notice.create') }}" class="btn btn-primary">
+                    <i class="fas fa fa-plus"></i> Create New
+                </a>
             </div>
-            <table class="table table-sm">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Title</th>
-                        <th>Create At</th>
-                        <th>Publish</th>
-                        <th>Status</th>
-                        @canany(['notice_board_access','notice_board_edit','notice_board_delete'])
-                        <th>Action</th>
-                        @endcanany
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($notices as $notice)
-                    <tr>
-                        <td>{{$notice->id}}</td>
-                        <td>{{$notice->title}}</td>
-                        <td>{{$notice->created_at->diffForHumans()}}</td>
-                        <td>
-                            @if(!is_null($notice->publish))
-                            <span class="badge badge-info">{{App\Utilities\AppHelper::get_time_ago((int)$notice->publish)}}</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if(is_null($notice->deleted_at))
-                            <span class="badge badge-success">{{__("Active")}}</span>
-                            @else
-                            <span class="badge badge-danger">{{__('Deleted')}}</span>
-                            @endif
-                        </td>
-                        @if(is_null($notice->deleted_at))
 
-                        @canany(['notice_board_access','notice_board_edit','notice_board_delete'])
-                        <td>
-                            @can('notice_board_access')
-                            <a href="{{route('admin.notice.show',$notice)}}" class="btn btn-sm btn-success"><i class="fa fa-eye" aria-hidden="true"></i></a>
-                            @endcan
-                            @can('notice_board_edit')
-                            <a href="{{route('admin.notice.edit',$notice)}}" class="btn btn-sm btn-info"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
-                            @endcan
-                            @can('notice_board_delete')
-                            <form action="{{route('admin.notice.destroy',$notice)}}" method="POST" onsubmit="return confirm('Are You Sure');" style="display: inline-block;">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn btn-sm btn-danger">
-                                    <i class="fa fa-trash-o" aria-hidden="true"></i>
-                                </button>
-                            </form>
-                            @endcan
-                        </td>
-                        @endcanany
-                        @else
-                        <td>
-                            @can('notice_board_restore')
-                            <form action="{{route('admin.notice.restore')}}" method="POST" onsubmit="return confirm('Are You Sure');" style="display: inline-block;">
-                                @csrf
-                                @method('put')
-                                <input type="hidden" name="delete_id" value="{{$notice->id}}">
-                                <button type="submit" class="btn btn-sm btn-info">
-                                    <i class="fa fa-retweet" title="Restore" aria-hidden="true"></i>
-                                </button>
-                            </form>
-                            @endcan
-                        </td>
-                        @endif
+            <div class="table-responsive">
+                <table class="table table-sm table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Created At</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($notices as $notice)
+                            <tr>
+                                <td>{{ $notice->id }}</td>
+                                <td>{{ \Illuminate\Support\Str::limit($notice->title, 50) }}</td>
+                                <td>{{ $notice->created_at->format('d M, Y') }}</td>
+                                <td>
+                                    @if ($notice->is_publish)
+                                        <span class="badge badge-success">Published</span>
+                                    @else
+                                        <span class="badge badge-secondary">Draft</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <a href="{{ route('admin.notice.show', $notice) }}" class="btn btn-sm btn-success"
+                                        title="View">
+                                        View
+                                    </a>
+                                    <a href="{{ route('admin.notice.edit', $notice) }}" class="btn btn-sm btn-info"
+                                        title="Edit">
+                                        Edit
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-danger btn-delete" title="Delete"
+                                        data-id="{{ $notice->id }}" data-title="{{ $notice->title }}"
+                                        data-url="{{ route('admin.notice.destroy', $notice) }}">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">No notices found.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
 
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            <!-- button -->
             <div class="tile-footer">
                 <div class="row">
                     <div class="col-md-8 col-md-offset-3">
@@ -92,5 +68,51 @@
             </div>
         </div>
     </div>
+
+    {{-- Delete Confirmation Modal --}}
+    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete <strong id="deleteItemTitle"></strong>?</p>
+                    <p class="text-danger mb-0">This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <form id="deleteForm" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section('page-script')
+        <script>
+            $(function() {
+                var $deleteModal = $('#deleteModal');
+                var $deleteForm = $('#deleteForm');
+                var $deleteTitle = $('#deleteItemTitle');
+
+                $('.btn-delete').on('click', function() {
+                    var title = $(this).data('title');
+                    var url = $(this).data('url');
+
+                    $deleteTitle.text(title);
+                    $deleteForm.attr('action', url);
+                    $deleteModal.modal('show');
+                });
+            });
+        </script>
+    @endsection
 
 </x-app-layout>

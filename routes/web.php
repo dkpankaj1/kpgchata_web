@@ -142,8 +142,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/media/{mediaItem}/downloads', [DownloadMediaController::class, '__invoke'])->name('media.download');
 
     // route for notice
-    Route::put('/notice/restore', [NoticeBoardController::class, 'restore'])->name('notice.restore');
-    Route::delete('/notice/{notice}/media', [NoticeBoardController::class, 'destroy_media'])->name('notice.destroy.media');
     Route::resource('/notice', NoticeBoardController::class);
 
     Route::get('setting', [SettingController::class, 'edit'])->name('setting.edit');

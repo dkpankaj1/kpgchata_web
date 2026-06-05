@@ -1,5 +1,125 @@
 <x-website-layout>
 
+    <style>
+        .notice-board-card {
+            border: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(18, 38, 63, 0.12);
+        }
+
+        .notice-board-card .card-header {
+            border-bottom: 0;
+            padding: 14px 18px;
+            background: #222c40;
+        }
+
+        .notice-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notice-title-wrap .icon {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .notice-board-body {
+            background: #f8fbff;
+            max-height: 255px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .notice-board-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .notice-item {
+            margin-bottom: 8px;
+            border-left: 4px solid #0f4c81;
+            border-radius: 10px;
+            background: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .notice-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(15, 76, 129, 0.12);
+        }
+
+        .notice-item.notice-item-latest {
+            border-left-color: #d9534f;
+            animation: latestNoticeBlink 1.1s ease-in-out infinite;
+        }
+
+        .notice-item.notice-item-latest .notice-link::after {
+            content: ' NEW';
+            color: #d9534f;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        @keyframes latestNoticeBlink {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(217, 83, 79, 0);
+                background: #ffffff;
+            }
+
+            50% {
+                box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.28);
+                background: #fff7f7;
+            }
+        }
+
+        .notice-link {
+            display: block;
+            color: #17324d;
+            font-weight: 600;
+            line-height: 1.35;
+            text-decoration: none;
+            margin-bottom: 4px;
+        }
+
+        .notice-link:hover {
+            color: #0f4c81;
+            text-decoration: underline;
+        }
+
+        .notice-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #5c6b7a;
+        }
+
+        .notice-board-card .card-footer {
+            background: #ffffff;
+            border-top: 1px solid #e8eef5;
+            padding: 10px;
+        }
+
+        .notice-btn {
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 600;
+            background-color: #222c40;
+        }
+    </style>
+
 
     <!-- START IMAGE SLIDER -->
 
@@ -40,33 +160,44 @@
             </div>
             <div class="col-xl-4 mb-3">
 
-                <div class="card bg-main">
+                <div class="card notice-board-card">
                     <div class="card-header">
-                        <h5 class="mb-0 text-light">Notice Board</h5>
+                        <div class="notice-title-wrap">
+                            <span class="icon"><i class="fa fa-bullhorn"></i></span>
+                            <div>
+                                <h5 class="mb-0 text-light">Notifications</h5>
+                                <small class="text-light d-block" style="opacity:.85;">Latest updates and
+                                    announcements</small>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body" style="max-height: 225px;">
+                    <div class="card-body notice-board-body">
                         <aside class="widget post-widget">
-                            <ul class="widget-post ttm-recent-post-list mb-3">
-                                @foreach ($notices as $notice)
-                                    <li class=" bg-light rounded">
+                            <ul class="widget-post ttm-recent-post-list notice-board-list">
+                                @forelse ($notices as $notice)
+                                    <li class="notice-item {{ $loop->first ? 'notice-item-latest' : '' }}">
                                         <div class="p-2">
-                                            <a href="{{ route('notice-board.show', $notice) }}">
+                                            <a class="notice-link" href="{{ route('notice-board.show', $notice) }}">
                                                 {{ Illuminate\Support\Str::limit($notice->title, 40) }}
                                             </a>
-                                            <span class="post-date">
+                                            <span class="notice-date">
                                                 <i class="fa fa-calendar"></i>
-                                                {{ App\Utilities\AppHelper::get_time_ago((int) $notice->publish) }}
+                                                {{ $notice->created_at->diffForHumans() }}
                                             </span>
                                         </div>
                                     </li>
-                                @endforeach
+                                @empty
+                                    <li class="notice-item" style="border-left-color:#d2dae3;">
+                                        <div class="p-2 text-center text-muted">No notices available.</div>
+                                    </li>
+                                @endforelse
                             </ul>
                         </aside>
 
                     </div>
 
                     <div class="card-footer">
-                        <a href="#" class="btn btn-sm btn-dark">View All
+                        <a href="{{ route('notice-board') }}" class="btn btn-sm btn-dark notice-btn">View All
                             Notices</a>
                     </div>
                 </div>
