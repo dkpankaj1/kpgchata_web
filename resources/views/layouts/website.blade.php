@@ -290,7 +290,7 @@
                             <div class="widget widget_text  clearfix">
                                 <h3 class="widget-title">About Our Academy</h3>
                                 <div class="textwidget widget-text text-justify">
-                                    {!! $about_our_academy['body'] !!}
+                                    {{ $setting->meta_description }}
                                 </div>
 
                             </div>
