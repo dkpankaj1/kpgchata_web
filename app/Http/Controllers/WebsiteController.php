@@ -14,11 +14,11 @@ use App\Models\Event;
 use App\Models\Faculty;
 use App\Models\Fect;
 use App\Models\Gallery;
+use App\Models\AdmissionMenu;
 use App\Models\GeneralSetting;
 use App\Models\StudentRegistration;
 use App\Models\Testmonial;
 use App\Models\KeyValue;
-use App\Models\Prospectus;
 use App\Models\RazorPayPayment;
 use Razorpay\Api\Api;
 
@@ -131,12 +131,6 @@ class WebsiteController extends Controller
         ]);
     }
 
-    public function prospectus()
-    {
-        return view('website.prospectus', ['prospectuses' => Prospectus::all()]);
-    }
-
-
     public function registrationCreate()
     {
         return view('website.registration.registration');
@@ -204,16 +198,16 @@ class WebsiteController extends Controller
 
     public function admissionProcess()
     {
-        return view('website.admission.process', ['data' => GeneralSetting::where('slug', 'admission-process')->first()]);
+        return view('website.admission.process', ['data' => AdmissionMenu::where('menu', 'admission-process')->first()]);
     }
 
     public function feeStructure()
     {
-        return view('website.admission.fee', ['data' => GeneralSetting::where('slug', 'fee-structure')->first()]);
+        return view('website.admission.fee', ['data' => AdmissionMenu::where('menu', 'fee-structure')->first()]);
     }
 
     public function studentInstruction()
     {
-        return view('website.admission.instruction', ['data' => GeneralSetting::where('slug', 'student-instruction')->first()]);
+        return view('website.admission.instruction', ['data' => AdmissionMenu::where('menu', 'student-instruction')->first()]);
     }
 }

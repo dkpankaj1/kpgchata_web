@@ -192,13 +192,14 @@
                                                                 href="{{ route('desk', $desk) }}">{{ $desk->desk }}</a>
                                                         </li>
                                                     @endforeach
-                                                    <li><a href="{{ route('academy-rules') }}">Academe Rules</a></li>
                                                 </ul>
                                             </li>
-                                            <li class="@if (Route::currentRouteName() == 'notice-board') active @endif"><a
-                                                    href="{{ route('notice-board') }}">Notice Board</a></li>
-                                            <li class="@if (Route::currentRouteName() == 'events') active @endif"><a
-                                                    href="{{ route('events') }}">Events</a></li>
+
+                                            {{-- <li class="@if (Route::currentRouteName() == 'notice-board') active @endif"><a
+                                                    href="{{ route('notice-board') }}">Notice Board</a></li> --}}
+                                            <li class="@if (Route::currentRouteName() == 'events') active @endif">
+                                                <a href="{{ route('events') }}">Events</a>
+                                            </li>
                                             <li class="@if (Route::currentRouteName() == 'gallery.*') active @endif"><a
                                                     href="#">Gallery</a>
                                                 <ul>
@@ -216,19 +217,30 @@
                                                     </li>
                                                     <li><a href="{{ route('academy-tour') }}">Academe Tour</a></li>
                                                     <li><a href="{{ route('faculty') }}">Faculty</a></li>
-                                                    <li><a href="{{ route('prospectus') }}">Prospectus</a></li>
+                                                    <li><a href="{{ route('academy-rules') }}">Academe Rules</a></li>
                                                 </ul>
                                             </li>
-                                            <li class="@if (Route::currentRouteName() == 'admisssion') active @endif"><a
+
+
+                                            <li class="@if (Route::currentRouteName() == 'academy') active @endif"><a
+                                                    href="#">Mandatory disclosures</a>
+                                                <ul>
+                                                    <li><a href="{{ route('academy-calender') }}">Academe Calender</a>
+                                                    </li>
+                                                    <li><a href="{{ route('academy-tour') }}">Academe Tour</a></li>
+                                                    <li><a href="{{ route('faculty') }}">Faculty</a></li>
+                                                    <li><a href="{{ route('academy-rules') }}">Academe Rules</a></li>
+                                                </ul>
+                                            </li>
+
+                                            <li class="@if (Route::currentRouteName() == 'admission') active @endif"><a
                                                     href="#">Admission</a>
                                                 <ul>
-                                                    <li><a href="{{ route('admission.registration') }}">Apply</a></li>
+                                                    {{-- <li><a href="{{ route('admission.registration') }}">Apply</a></li> --}}
                                                     <li><a href="{{ route('admission-process') }}">Process</a></li>
-                                                    <li><a href="{{ route('fee-structure') }}">Fee Structure</a></li>
                                                     <li><a href="{{ route('student-instruction') }}">Student
                                                             Instruction</a></li>
-                                                    <li><a href="{{ route('admission.registration') }}">Student
-                                                            Registration</a></li>
+
                                                 </ul>
                                             </li>
                                             <li class="@if (Route::currentRouteName() == 'contect') active @endif"><a

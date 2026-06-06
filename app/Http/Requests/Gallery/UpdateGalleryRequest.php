@@ -40,7 +40,7 @@ class UpdateGalleryRequest extends FormRequest
     {
         return [
             'name'          => 'required|max:255',
-            'slug'          => 'unique:galleries,slug:id',
+            'slug'          => 'unique:galleries,slug,' . $this->route('gallery')->id,
             'description'   => 'required',
         ];
     }

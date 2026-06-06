@@ -285,7 +285,7 @@
         </div>
 
         <!-- best student -->
-        <section class="only-testimonial-section  bg-img8 clearfix p-3">
+        {{-- <section class="only-testimonial-section  bg-img8 clearfix p-3">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
@@ -338,7 +338,7 @@
                 </div>
                 <!-- row end-->
             </div>
-        </section>
+        </section> --}}
 
         <!-- fid-section -->
         <section class="ttm-row fid_2-section ttm-bgcolor-darkgrey ttm-bg ttm-bgimage-yes bg-img10 clearfix py-2">

@@ -18,9 +18,11 @@ return new class extends Migration
             $table->unsignedBigInteger('gallery_id');
 
             $table->foreign('gallery_id')
-                  ->references('id')
-                  ->on('galleries')
-                  ->onDelete('cascade');
+                ->references('id')
+                ->on('galleries')
+                ->cascadeOnDelete();
+
+            $table->string('image');
 
             $table->timestamps();
         });

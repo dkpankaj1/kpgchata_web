@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AboutUsController;
 use App\Http\Controllers\Admin\AcademyRuleController;
+use App\Http\Controllers\Admin\AdmissionMenuController;
 use App\Http\Controllers\Admin\BestStudentController;
 use App\Http\Controllers\Admin\ContectUsController;
 use App\Http\Controllers\Admin\EventController;
@@ -18,7 +19,6 @@ use App\Http\Controllers\Admin\GeneralSettingController;
 use App\Http\Controllers\Admin\HomePageIntroController;
 use App\Http\Controllers\Admin\ImageSliderController;
 use App\Http\Controllers\Admin\PermissionController;
-use App\Http\Controllers\Admin\ProspectusController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TestminialController;
 use App\Http\Controllers\ProfileController;
@@ -78,8 +78,6 @@ Route::get('/gallery/{gallery:slug}', [WebsiteController::class, 'gallery'])->na
 Route::get('/notice-board', [WebsiteController::class, 'noticeBoard'])->name('notice-board');
 Route::get('/notice-board/{notice:slug}', [WebsiteController::class, 'noticeBoardShow'])->name('notice-board.show');
 
-Route::get('/prospectus', [WebsiteController::class, 'prospectus'])->name('prospectus');
-
 Route::get('admission/registration', [WebsiteController::class, 'registrationCreate'])->name('admission.registration');
 Route::post('admission/registration', [WebsiteController::class, 'registrationStore'])->name('admission.registration');
 Route::get('admission/registration/pay', [WebsiteController::class, 'pay'])->name('admission.registration.pay');
@@ -125,6 +123,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('/gallery', GalleryController::class);
     Route::resource('/gallery-images', GalleryImageController::class);
 
+    // route for admission menus
+    Route::get('/admission/process', [AdmissionMenuController::class, 'editAdmissionProcessSection'])->name('admission.process.edit');
+    Route::put('/admission/process', [AdmissionMenuController::class, 'updateAdmissionProcessSection'])->name('admission.process.edit');
+    Route::get('/admission/student-instruction', [AdmissionMenuController::class, 'editStudentInstructionSection'])->name('admission.instruction.edit');
+    Route::put('/admission/student-instruction', [AdmissionMenuController::class, 'updateStudentInstructionSection'])->name('admission.instruction.edit');
+
     // route for general setting
     Route::resource('/general-setting', GeneralSettingController::class);
 
@@ -144,8 +148,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('setting', [SettingController::class, 'edit'])->name('setting.edit');
     Route::put('setting', [SettingController::class, 'update'])->name('setting.update');
-
-    Route::resource('/prospectus', ProspectusController::class);
 
     #route for student registration 
     Route::resource('/registration', StudentRegistrationController::class);

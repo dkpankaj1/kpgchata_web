@@ -1,66 +1,126 @@
 <x-app-layout>
-@section('page-title','Gallery')
-    @section('page-slug','Manage Gallery')
+    @section('page-title', 'Gallery')
+    @section('page-slug', 'Manage Galleries')
 
-    <!-- data -->
     <div>
         <div class="tile">
-            <!-- <h3 class="tile-title">Condensed Table</h3> -->
-            <div class=" mb-3">
-                @can('gallery_create')
-                <a href="{{route('admin.gallery.create')}}" class="btn btn-primary"><i class="fa fa-fw fa-lg fa-image"></i>{{__('Create Gallery')}}</a>
-                @endcan
-                @can('gallery_images_create')
-                <a href="{{route('admin.gallery-images.create')}}" class="btn btn-primary"> <i class="fa fa-fw fa-lg fa-download"></i>{{__('Upload Image')}}</a>
-                @endcan
+            <div class="tile-title-w-btn">
+                <h3 class="title"><i class="fa fa-image"></i> All Galleries</h3>
+                <div class="btn-group">
+                    @can('gallery_create')
+                        <a href="{{ route('admin.gallery.create') }}" class="btn btn-primary">
+                            <i class="fa fa-plus"></i> New Gallery
+                        </a>
+                    @endcan
+                    @can('gallery_images_create')
+                        <a href="{{ route('admin.gallery-images.create') }}" class="btn btn-success">
+                            <i class="fa fa-upload"></i> Upload Image
+                        </a>
+                    @endcan
+                </div>
             </div>
-            <table class="table table-sm">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Name</th>
-                        <th>Images</th>
-                        @canany(['gallery_access','gallery_edit','gallery_delete'])
-                        <th class="text-right">Action</th>
-                        @endcanany
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($galleryes as $gallery)
-                    <tr>
-                        <td>{{$gallery->id}}</td>
-                        <td>{{$gallery->name}}</td>
-                        <td>
-                            @foreach($gallery->images as $image)
-                            <img src="{{$image->getFirstMediaUrl('image-gallery','thumb_small')}}" class="img-thumbnail" alt="">
-                            @endforeach
-                        </td>
 
-                        @canany(['gallery_access','gallery_edit','gallery_delete'])
-                        <td class="text-right">
-                            @can('gallery_access')
-                            <a href="{{route('admin.gallery.show',$gallery)}}" class="btn btn-sm btn-success"><i class="fa fa-eye" aria-hidden="true"></i></a>
-                            @endcan
-                            @can('gallery_edit')
-                            <a href="{{route('admin.gallery.edit',$gallery)}}" class="btn btn-sm btn-info"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
-                            @endcan
-                            @can('gallery_delete')
-                            <form action="{{route('admin.gallery.destroy',$gallery)}}" method="POST" onsubmit="return confirm('Are You Sure');" style="display: inline-block;">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn btn-sm btn-danger">
-                                    <i class="fa fa-trash-o" aria-hidden="true"></i>
-                                </button>
-                            </form>
-                            @endcan
-                        </td>
-                        @endcanany
-
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            <div class="tile-body">
+                @if ($galleryes->count())
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th width="60">#</th>
+                                    <th>Name</th>
+                                    <th>Slug</th>
+                                    <th>Images</th>
+                                    <th width="100">Total</th>
+                                    @canany(['gallery_access', 'gallery_edit', 'gallery_delete'])
+                                        <th class="text-center" width="160">Actions</th>
+                                    @endcanany
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($galleryes as $gallery)
+                                    <tr>
+                                        <td>{{ $gallery->id }}</td>
+                                        <td>
+                                            <strong>{{ $gallery->name }}</strong>
+                                            @if ($gallery->description)
+                                                <br><small
+                                                    class="text-muted">{{ Str::limit($gallery->description, 60) }}</small>
+                                            @endif
+                                        </td>
+                                        <td><code>{{ $gallery->slug }}</code></td>
+                                        <td>
+                                            @foreach ($gallery->images->take(4) as $image)
+                                                <img src="{{ asset($image->image) }}" class="img-thumbnail mr-1"
+                                                    style="width:40px;height:40px;object-fit:cover;" alt="">
+                                            @endforeach
+                                            @if ($gallery->images->count() > 4)
+                                                <span
+                                                    class="badge badge-secondary align-top">+{{ $gallery->images->count() - 4 }}</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-info">{{ $gallery->images->count() }} images</span>
+                                        </td>
+                                        @canany(['gallery_access', 'gallery_edit', 'gallery_delete'])
+                                            <td class="text-center">
+                                                <div class="btn-group btn-group-sm">
+                                                    @can('gallery_access')
+                                                        <a href="{{ route('admin.gallery.show', $gallery) }}"
+                                                            class="btn btn-success" title="View">
+                                                            <i class="fa fa-eye"></i>
+                                                        </a>
+                                                    @endcan
+                                                    @can('gallery_edit')
+                                                        <a href="{{ route('admin.gallery.edit', $gallery) }}"
+                                                            class="btn btn-info" title="Edit">
+                                                            <i class="fa fa-edit"></i>
+                                                        </a>
+                                                    @endcan
+                                                    @can('gallery_delete')
+                                                        <button type="button" class="btn btn-danger" title="Delete"
+                                                            onclick="confirmDelete('{{ route('admin.gallery.destroy', $gallery) }}', '{{ $gallery->name }}')">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    @endcan
+                                                </div>
+                                            </td>
+                                        @endcanany
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @else
+                    <div class="text-center py-5">
+                        <i class="fa fa-images fa-4x text-muted mb-3"></i>
+                        <h4>No Galleries Yet</h4>
+                        <p class="text-muted">Create your first gallery to start organizing images.</p>
+                        @can('gallery_create')
+                            <a href="{{ route('admin.gallery.create') }}" class="btn btn-primary">
+                                <i class="fa fa-plus"></i> Create Gallery
+                            </a>
+                        @endcan
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
+
+    @section('page-script')
+        <script>
+            function confirmDelete(url, name) {
+                if (confirm('Are you sure you want to delete "' + name +
+                    '"?\nAll images in this gallery will also be deleted.')) {
+                    let form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = url;
+                    form.innerHTML = '<input type="hidden" name="_method" value="DELETE">' +
+                        '<input type="hidden" name="_token" value="{{ csrf_token() }}">';
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            }
+        </script>
+    @endsection
 
 </x-app-layout>

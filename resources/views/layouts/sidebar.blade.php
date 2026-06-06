@@ -42,11 +42,11 @@
                 <i class="icon fa fa-circle-o"></i> Homepage Intro
             </a>
         </li>
-        <li>
+        {{-- <li>
             <a class="treeview-item" href="{{ route('admin.best-student.index') }}">
                 <i class="icon fa fa-circle-o"></i> Our Best Student
             </a>
-        </li>
+        </li> --}}
         <li>
             <a class="treeview-item" href="{{ route('admin.fects.index') }}">
                 <i class="icon fa fa-circle-o"></i> Fact
@@ -117,9 +117,24 @@
                 <i class="icon fa fa-circle-o"></i> Faculty
             </a>
         </li>
+    </ul>
+</li>
+
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-envelope"></i>
+        <span class="app-menu__label">Admission Section</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
+    <ul class="treeview-menu">
         <li>
-            <a class="treeview-item" href="{{ route('admin.prospectus.index') }}">
-                <i class="icon fa fa-circle-o"></i> Prospectus
+            <a class="treeview-item" href="{{ route('admin.admission.process.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Process
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.admission.instruction.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Student Instruction
             </a>
         </li>
     </ul>
@@ -154,7 +169,7 @@
         <i class="treeview-indicator fa fa-angle-right"></i>
     </a>
     <ul class="treeview-menu">
-        <li>
+        {{-- <li>
             <a class="treeview-item" href="{{ route('admin.permission.index') }}">
                 <i class="icon fa fa-circle-o"></i> {{ __('Permissions') }}
             </a>
@@ -163,7 +178,7 @@
             <a class="treeview-item" href="{{ route('admin.roles.index') }}">
                 <i class="icon fa fa-circle-o"></i> {{ __('Roles') }}
             </a>
-        </li>
+        </li> --}}
         <li>
             <a class="treeview-item" href="{{ route('admin.user.index') }}">
                 <i class="icon fa fa-circle-o"></i> {{ __('Users') }}

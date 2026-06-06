@@ -76,10 +76,6 @@ class PermissionSeeder extends Seeder
         // create permission for notice_board
         AppHelper::permissionGenrator('notice_board');
 
-
-        // create permission for prospectus
-        AppHelper::permissionGenrator('prospectus');
-
         // create permission for testminial
         AppHelper::permissionGenrator('testmonial');
 
