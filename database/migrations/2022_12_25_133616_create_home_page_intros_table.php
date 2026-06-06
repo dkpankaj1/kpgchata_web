@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('heading');
             $table->string('subheading');
             $table->text('body');
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

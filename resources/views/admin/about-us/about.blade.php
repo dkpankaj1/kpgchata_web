@@ -6,7 +6,7 @@
         <div class="tile-body">
 
             <form class="form-horizontal" method="POST" action="{{ route('admin.about-us.edit') }}"
-                onsubmit="return confirm('Are You Sure');" enctype="multipart/form-data">
+                enctype="multipart/form-data">
                 @csrf
                 @method('put')
 
@@ -58,10 +58,10 @@
                     <div class="col-md-8">
                         <input class="form-control" type="file" name="sideimage"
                             accept="image/png, image/gif, image/jpeg">
-                        @if (!is_null($aboutus->getFirstMedia('side-image')))
+                        @if ($aboutus->image)
                             <div class="mt-2">
-                                <a href="{{ route('admin.media.download', $aboutus->getFirstMedia('side-image')) }}"
-                                    target="_blank">{{ $aboutus->getFirstMedia('side-image')['name'] }}</a>
+                                <img src="{{ asset($aboutus->image) }}" class="img-thumbnail" style="max-height:150px;"
+                                    alt="Side Image">
                             </div>
                         @endif
                         @error('sideimage')
@@ -81,6 +81,7 @@
                         </div>
                     </div>
                 </div>
+
             </form>
 
         </div>

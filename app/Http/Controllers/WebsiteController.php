@@ -26,7 +26,10 @@ class WebsiteController extends Controller
 
     public function about()
     {
-        return view('website.aboutus', ['about' => AboutUs::where(['page_name' => 'about'])->first()]);
+        return view('website.about-us', [
+            'about'        => AboutUs::where(['page_name' => 'about'])->first(),
+            'testimonials' => Testimonial::all(),
+        ]);
     }
     public function academy_rule()
     {
@@ -99,6 +102,7 @@ class WebsiteController extends Controller
         $data['notices']        = NoticeBoard::where('is_publish', true)->latest()->take(4)->get();
         $data['sliders']        = ImageSlider::whereNotNull('publish')->orderBy('order', 'asc')->get();
         $data['testimonials']    = Testimonial::all();
+        $data['chairman']       = Administration::where('title', 'chairman')->first();
         $data['director']       = Administration::where('title', 'director')->first();
         $data['principal']      = Administration::where('title', 'principal')->first();
 
@@ -218,6 +222,12 @@ class WebsiteController extends Controller
     public function studentInstruction()
     {
         return view('website.admission.instruction', ['data' => AdmissionMenu::where('menu', 'student-instruction')->first()]);
+    }
+
+    public function chairmanDesk()
+    {
+        $data = Administration::where('title', 'chairman')->firstOrFail();
+        return view('website.chairman-desk', ['chairman' => $data]);
     }
 
     public function directorDesk()

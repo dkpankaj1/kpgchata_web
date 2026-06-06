@@ -43,6 +43,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [WebsiteController::class, 'index'])->name('index');
 
 Route::get('/about-us', [WebsiteController::class, 'about'])->name('about');
+Route::get('/chairman-desk', [WebsiteController::class, 'chairmanDesk'])->name('chairman-desk');
 Route::get('/director-desk', [WebsiteController::class, 'directorDesk'])->name('director-desk');
 Route::get('/principal-desk', [WebsiteController::class, 'principalDesk'])->name('principal-desk');
 
@@ -153,6 +154,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('/permission', PermissionController::class)->only(['index']);
 
     // route for administration
+    Route::get('/administration/chairman', [AdministrationController::class, 'editChairman'])->name('administration.chairman.edit');
+    Route::put('/administration/chairman', [AdministrationController::class, 'updateChairman'])->name('administration.chairman.edit');
     Route::get('/administration/director', [AdministrationController::class, 'editDirector'])->name('administration.director.edit');
     Route::put('/administration/director', [AdministrationController::class, 'updateDirector'])->name('administration.director.edit');
     Route::get('/administration/principal', [AdministrationController::class, 'editPrincipal'])->name('administration.principal.edit');

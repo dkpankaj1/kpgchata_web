@@ -4,19 +4,24 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
+use App\Utilities\ImageHandler;
 use Illuminate\Http\Request;
-use App\Utilities\AppHelper;
 
 class AboutUsController extends Controller
 {
+    protected ImageHandler $imageHandler;
+
+    public function __construct()
+    {
+        $this->imageHandler = new ImageHandler('about');
+    }
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
-    }
+    public function index() {}
 
     /**
      * Show the form for creating a new resource.
@@ -56,8 +61,8 @@ class AboutUsController extends Controller
      */
     public function edit()
     {
-        AppHelper::checkPermission('aboutus_edit');
-        return view('admin.aboutus.about', ['aboutus' => AboutUs::where(['page_name' => 'about'])->first()]);
+
+        return view('admin.about-us.about', ['aboutus' => AboutUs::where(['page_name' => 'about'])->first()]);
     }
 
     /**
@@ -67,8 +72,6 @@ class AboutUsController extends Controller
      */
     public function update(Request $request)
     {
-        AppHelper::checkPermission('aboutus_edit');
-
         $input = $request->validate([
             'heading'       => "required",
             'subheading'    => "nullable",
@@ -80,8 +83,10 @@ class AboutUsController extends Controller
             $about = AboutUs::where(['page_name' => 'about'])->first();
 
             if ($request->hasFile('sideimage')) {
-                $about->clearMediaCollection('side-image');
-                $about->addMediaFromRequest('sideimage')->toMediaCollection('side-image');
+                if ($about->image) {
+                    $this->imageHandler->delete($about->image);
+                }
+                $input['image'] = $this->imageHandler->upload($request->file('sideimage'), 533, 708, true);
             }
 
             if ($about->update($input))
