@@ -58,6 +58,11 @@
                 <i class="icon fa fa-circle-o"></i> Fact
             </a>
         </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.site-highlights.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Highlights
+            </a>
+        </li>
     </ul>
 </li>
 

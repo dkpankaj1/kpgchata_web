@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AboutUs;
 use Illuminate\Http\Request;
 use App\Models\AcademyMenu;
+use App\Models\SiteHighlight;
 use App\Models\Administration;
 use App\Models\MandatoryDisclosures;
 use App\Models\NoticeBoard;
@@ -29,6 +30,7 @@ class WebsiteController extends Controller
         return view('website.about-us', [
             'about'        => AboutUs::where(['page_name' => 'about'])->first(),
             'testimonials' => Testimonial::all(),
+            'highlights'   => SiteHighlight::orderBy('order')->get(),
         ]);
     }
     public function academy_rule()
@@ -48,12 +50,12 @@ class WebsiteController extends Controller
         return view('website.facility', ['facility' => $data]);
     }
 
-    public function contectUs()
+    public function contactUs()
     {
         return view('website.contact');
     }
 
-    public function contectUsStore(Request $request)
+    public function contactUsStore(Request $request)
     {
         $input = $request->validate([
 
@@ -103,8 +105,7 @@ class WebsiteController extends Controller
         $data['sliders']        = ImageSlider::whereNotNull('publish')->orderBy('order', 'asc')->get();
         $data['testimonials']    = Testimonial::all();
         $data['chairman']       = Administration::where('title', 'chairman')->first();
-        $data['director']       = Administration::where('title', 'director')->first();
-        $data['principal']      = Administration::where('title', 'principal')->first();
+        $data['highlights']     = SiteHighlight::orderBy('order')->get();
 
         return view('website.index', $data);
     }

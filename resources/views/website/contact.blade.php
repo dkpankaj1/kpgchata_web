@@ -139,7 +139,7 @@
                             </div>
 
                             <form id="ttm-quote-form" class="row ttm-quote-form clearfix" method="post"
-                                action="{{ route('contect') }}">
+                                action="{{ route('contact') }}">
                                 @csrf
                                 <div class="col-sm-6 col-md-6">
                                     <div class="form-group">

@@ -187,6 +187,8 @@
                                                     href="#">About US</a>
                                                 <ul>
                                                     <li><a href="{{ route('about') }}">About</a></li>
+                                                    <li><a href="{{ route('chairman-desk') }}">Chairman's Desk</a>
+                                                    </li>
                                                     <li><a href="{{ route('director-desk') }}">Director's Desk</a>
                                                     </li>
                                                     <li><a href="{{ route('principal-desk') }}">Principal's Desk</a>
@@ -252,8 +254,8 @@
 
                                                 </ul>
                                             </li>
-                                            <li class="@if (Route::currentRouteName() == 'contect') active @endif"><a
-                                                    href="{{ route('contect') }}">Contect Us</a></li>
+                                            <li class="@if (Route::currentRouteName() == 'contact') active @endif"><a
+                                                    href="{{ route('contact') }}">Contact Us</a></li>
                                         </ul>
                                     </nav>
                                 </div><!-- site-navigation end-->
@@ -297,11 +299,10 @@
                             <div class="widget link-widget clearfix">
                                 <h3 class="widget-title">Quick Links</h3>
                                 <ul id="menu-footer-services">
-                                    <li><a href="#">Home</a></li>
-                                    <li><a href="#">Notice Board</a></li>
-                                    <li><a href="#">Event</a></li>
-                                    <li><a href="#">About</a></li>
-                                    <li><a href="#">Student Registration</a></li>
+                                    <li><a href="{{ route('index') }}">Home</a></li>
+                                    <li><a href="{{ route('notice-board') }}">Notice Board</a></li>
+                                    <li><a href="{{ route('events') }}">Event</a></li>
+                                    <li><a href="{{ route('about') }}">About</a></li>
                                 </ul>
                             </div>
                         </div>

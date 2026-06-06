@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\ImageSliderController;
 use App\Http\Controllers\Admin\MandatoryDisclouserController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SiteHighlightController;
 use App\Http\Controllers\Admin\AdministrationController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\ProfileController;
@@ -57,8 +58,8 @@ Route::get('/fee-structure', [WebsiteController::class, 'feeStructure'])->name('
 Route::get('/student-instruction', [WebsiteController::class, 'studentInstruction'])->name('student-instruction');
 
 
-Route::get('/contect', [WebsiteController::class, 'contectUs'])->name('contect');
-Route::post('/contect', [WebsiteController::class, 'contectUsStore'])->name('contect');
+Route::get('/contact', [WebsiteController::class, 'contactUs'])->name('contact');
+Route::post('/contact', [WebsiteController::class, 'contactUsStore'])->name('contact');
 
 Route::get('/events', [WebsiteController::class, 'events'])->name('events');
 Route::get('/events/{event:slug}', [WebsiteController::class, 'eventsShow'])->name('events.show');
@@ -129,6 +130,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // route for homepage
     Route::get('/homepage-intro', [HomePageIntroController::class, "edit"])->name('homepage-intro.edit');
     Route::put('/homepage-intro', [HomePageIntroController::class, "update"])->name('homepage-intro.edit');
+
+    // route for site highlights (why choose us / mission / vision)
+    Route::get('/site-highlights', [SiteHighlightController::class, 'edit'])->name('site-highlights.edit');
+    Route::put('/site-highlights', [SiteHighlightController::class, 'update'])->name('site-highlights.edit');
 
     // route for image slider
     Route::post('/image-slider/update-order', [ImageSliderController::class, 'updateOrder'])->name('image-slider.update-order');

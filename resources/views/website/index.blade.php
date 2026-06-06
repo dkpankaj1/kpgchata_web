@@ -448,88 +448,55 @@
         <section>
             <div class="container">
                 <div class="row g-4 py-3">
-                    <!-- Why Choose Us -->
-                    <div class="col-md-4">
-                        <div class="card h-100">
-                            <div class="card-header text-center bg-main text-light">
-                                <span class="number-circle">01 </span> Why Choose Us
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text">
-                                    हम अपने विद्यार्थियों के प्रति तत्पर, विनम्र एवं संवेदनशील रहेंगे। हम युवा भारत की
-                                    भाषा
-                                    बोलेंगे और संवेदनशील बने रहेंगे। हम शिक्षा का वह स्तर बनायेंगे, जो हमारे
-                                    विद्यार्थियों
-                                    के सपनों को पूरा कर सके। उत्कृष्टता प्राप्ति के अत्याधुनिक प्रोद्यौगिकी अपनायेंगे।
-                                </p>
+                    @foreach ($highlights as $highlight)
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header text-center bg-main text-light">
+                                    <span class="number-circle">0{{ $highlight->order }} </span>
+                                    {{ $highlight->title }}
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">{{ $highlight->body }}</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <!-- Our Mission -->
-                    <div class="col-md-4">
-                        <div class="card h-100">
-                            <div class="card-header text-center bg-main text-light">
-                                <span class="number-circle">02 </span> Our Mission
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text">
-                                    विद्यार्थी के व्यक्तित्व का बहुआयामी विकास सुनिश्चित करते हुए उसे लक्ष्य तक पहुंचने
-                                    हेतु
-                                    काबिल बनाना तथा उसके अन्तर्मन में मानवीय गुणों को विकसित करना।
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Our Vision -->
-                    <div class="col-md-4">
-                        <div class="card h-100">
-                            <div class="card-header text-center bg-main text-light">
-                                <span class="number-circle">03 </span> Our Vision
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text">
-                                    बौद्धिक, नैतिक और आध्यात्मिक रूप से स्वस्थ और प्रतिबद्ध नागरिकों का एक वर्ग बनाना जो
-                                    उच्च क्षमता के मानव संसाधन बनेंगे।
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </section>
 
-        <!-- director message section -->
-        @if ($director)
+        <!-- chairman message section -->
+        @if ($chairman)
             <section class="director-msg-section py-5 my-4">
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-4">
                             <div class="text-center mb-4">
-                                <img src="{{ asset($director->avatar) }}" class="img-fluid rounded"
-                                    alt="{{ $director->name }}" style="max-width: 300px;">
+                                <img src="{{ asset($chairman->avatar) }}" class="img-fluid rounded"
+                                    alt="{{ $chairman->name }}" style="max-width: 300px;">
 
-                                <h2 class="mt-3">{{ $director->name }}</h2>
-                                @if ($director->designation)
-                                    <h5 class="text-muted">{{ $director->designation }}</h5>
+                                <h2 class="mt-3">{{ $chairman->name }}</h2>
+                                @if ($chairman->designation)
+                                    <h5 class="text-muted">{{ $chairman->designation }}</h5>
                                 @endif
                             </div>
                         </div>
                         <div class="col-lg-8">
                             <div class="section-title with-desc clearfix">
                                 <div class="title-header">
-                                    <h5>Director's Desk</h5>
-                                    <h2 class="title">{{ $director->name }}</h2>
+                                    <h5>Chairman's Desk</h5>
+                                    <h2 class="title">{{ $chairman->name }}</h2>
                                 </div>
-                                @if ($director->bio)
+                                @if ($chairman->bio)
                                     <div class="mb-4">
-                                        {!! $director->bio !!}
+                                        {!! $chairman->bio !!}
                                     </div>
                                 @endif
-                                @if ($director->message)
+                                @if ($chairman->message)
                                     <blockquote class="ttm-blockquote">
                                         <i class="fa fa-quote-left"></i>
                                         <div class="blockquote-content">
-                                            {!! $director->message !!}
+                                            {!! $chairman->message !!}
                                         </div>
                                     </blockquote>
                                 @endif
@@ -540,61 +507,7 @@
             </section>
         @endif
 
-        <!-- best student -->
-        {{-- <section class="only-testimonial-section  bg-img8 clearfix p-3">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <!-- section title -->
-                        <div class="section-title text-center with-desc clearfix">
-                            <div class="title-header">
-                                <!-- <h5>Our Best Students</h5> -->
-                                <h2 class="title"><span>Our Best Students</span></h2>
-                            </div>
-                        </div><!-- section title end -->
-                    </div>
-                </div>
-                <!-- row end -->
-                <!-- row -->
-                <div class="row">
-                    <div class="services-slide owl-carousel owl-theme owl-loaded" data-item="3" data-nav="false"
-                        data-dots="false" data-auto="false">
-                        @foreach ($bestStudents as $student)
-                            <div class="featured-imagebox featured-imagebox-blog">
-                                <div class="featured-thumbnail">
-                                    <!-- featured-thumbnail -->
-                                    <img class="img-fluid"
-                                        src="{{ $student->getFirstMediaUrl('best-student', 'avatar') }}"
-                                        alt="">
 
-                                    <div class="ttm-box-view-overlay"></div>
-                                </div>
-                                <div class="featured-content">
-                                    <!-- featured-content -->
-                                    <div class="featured-title">
-                                        <!-- featured-title -->
-                                        <h5>{{ $student->name }}</h5>
-                                    </div>
-                                    <div class="post-meta">
-                                        <!-- post-meta -->
-                                        <span class="ttm-meta-line"><i
-                                                class="fa fa-calendar"></i>{{ $student->studentSession->academy_session }}</span>
-                                        <span class="ttm-meta-line"><i class="fa fa-user"></i>
-                                            {{ $student->class }}</span>
-
-                                    </div>
-                                    <div class="featured-desc">
-                                        <!-- featured-description -->
-                                        {!! $student->description !!}
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-                <!-- row end-->
-            </div>
-        </section> --}}
 
         <!-- fid-section -->
         <section class="ttm-row fid_2-section ttm-bgcolor-darkgrey ttm-bg ttm-bgimage-yes bg-img10 clearfix py-2">

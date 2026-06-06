@@ -26,6 +26,9 @@ return new class extends Migration
         });
         DB::table('administrations')->insert([
             [
+                'title' => 'chairman',
+            ],
+            [
                 'title' => 'director',
             ],
             [
