@@ -4,10 +4,8 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
-use App\Http\Controllers\Admin\HomepageController;
 use App\Models\AboutUs;
 use App\Models\AcademySession;
-use App\Models\DeskMsg;
 use App\Models\Homepage;
 use App\Models\HomePageIntro;
 use App\Models\KeyValue;
@@ -22,11 +20,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        
-       $this->call(PermissionSeeder::class);
-       $this->call(RoleSeeder::class);   
-       $this->call(UsersSeeder::class);   
-       $this->call(GeneralSettingSeeder::class);   
+
+        $this->call(PermissionSeeder::class);
+        $this->call(RoleSeeder::class);
+        $this->call(UsersSeeder::class);
+        $this->call(GeneralSettingSeeder::class);
 
         // Academy Session Migration
         $ac_session = ['2020', '2021', '2022', '2023', '2024', '2025'];
@@ -35,20 +33,11 @@ class DatabaseSeeder extends Seeder
 
 
         // key value Migration
-        KeyValue::create(['_key' => 'academy_rule','_value' => 'null']);
+        KeyValue::create(['_key' => 'academy_rule', '_value' => 'null']);
 
-        // Homepage migration
-        Homepage::create(['label' => 'Image Slider', 'element' => "image_slider", 'enable' => 1]);
-        Homepage::create(['label' => 'Notice Board', 'element' => "notice_board", 'enable' => 1]);
-        Homepage::create(['label' => 'Short Intro', 'element' => "short_intro", 'enable' => 1]);
-        Homepage::create(['label' => 'Our Best Student', 'element' => "our_best_student", 'enable' => 1]);
-        Homepage::create(['label' => 'Fect', 'element' => "fects", 'enable' => 1]);
-        Homepage::create(['label' => 'Testimonoal', 'element' => "testmonial", 'enable' => 1]);
 
         // homepage intro migration
         HomePageIntro::create(['page_name' => 'home', 'heading' => "heading demo", 'subheading' => "sub-heading demo", 'body' => "intro body demo.."]);
         AboutUs::create(['page_name' => 'about', 'heading' => "aboutus heading demo", 'subheading' => "sub-heading demo", 'body' => "aboutus intro body demo.."]);
-
-
     }
 }

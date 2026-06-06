@@ -23,6 +23,13 @@
     </a>
 </li>
 
+<li>
+    <a class="app-menu__item" href="{{ route('admin.image-slider.index') }}">
+        <i class="app-menu__icon fa fa-camera"></i>
+        <span class="app-menu__label">Image Slider</span>
+    </a>
+</li>
+
 <li class="treeview">
     <a class="app-menu__item" href="#" data-toggle="treeview">
         <i class="app-menu__icon fa fa-home"></i>
@@ -30,16 +37,6 @@
         <i class="treeview-indicator fa fa-angle-right"></i>
     </a>
     <ul class="treeview-menu">
-        <li>
-            <a class="treeview-item" href="{{ route('admin.homepage.index') }}">
-                <i class="icon fa fa-circle-o"></i> Homepage Element
-            </a>
-        </li>
-        <li>
-            <a class="treeview-item" href="{{ route('admin.image-slider.index') }}">
-                <i class="icon fa fa-circle-o"></i> Image Slider
-            </a>
-        </li>
         <li>
             <a class="treeview-item" href="{{ route('admin.homepage-intro.edit') }}">
                 <i class="icon fa fa-circle-o"></i> Homepage Intro

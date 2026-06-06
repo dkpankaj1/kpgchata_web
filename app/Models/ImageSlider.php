@@ -5,34 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-use Spatie\Image\Manipulations;
-use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
-
-class ImageSlider extends Model implements HasMedia
+class ImageSlider extends Model
 {
-    use HasFactory, InteractsWithMedia;
+    use HasFactory;
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
-    protected $fillable = ['order', 'caption', 'publish', 'user_id'];
+    protected $fillable = ['image', 'order', 'caption', 'is_publish'];
 
-    public function user()
+    public function getImageUrlAttribute()
     {
-        return $this->belongsTo(User::class);
-    }
-
-    public function registerMediaConversions(Media $media = null): void
-    {
-        $this->addMediaConversion('image-slider')
-            ->fit(Manipulations::FIT_CROP, 966, 425)
-            ->nonQueued();
-
-        $this->addMediaConversion('thumb')
-            ->fit(Manipulations::FIT_CROP, 120, 70)
-            ->nonQueued();
+        return asset($this->image);
     }
 }

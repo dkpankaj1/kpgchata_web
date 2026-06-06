@@ -55,15 +55,13 @@
     <div class="app-sidebar__overlay" data-toggle="sidebar"></div>
     <aside class="app-sidebar">
         <div class="app-sidebar__user">
-            <img class="app-sidebar__user-avatar" src="{{ asset('images/user.png') }}" height="30px" width="30px"
+            <img class="app-sidebar__user-avatar" src="{{ Auth::user()->avatar }}" height="30px" width="30px"
                 alt="User Image">
             <div>
                 @auth
                     <p class="app-sidebar__user-name">{{ Auth::user()->name }}</p>
                     <p class="app-sidebar__user-designation">
-                        @foreach (Auth::user()->getRoleNames() as $role)
-                            {{ $role }}
-                        @endforeach
+                        online
                     </p>
                 @endauth
             </div>

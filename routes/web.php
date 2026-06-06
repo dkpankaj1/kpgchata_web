@@ -15,7 +15,6 @@ use App\Http\Controllers\Admin\FectController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\GalleryImageController;
 use App\Http\Controllers\Admin\GeneralSettingController;
-use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\HomePageIntroController;
 use App\Http\Controllers\Admin\ImageSliderController;
 use App\Http\Controllers\Admin\PermissionController;
@@ -130,7 +129,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('/general-setting', GeneralSettingController::class);
 
     // route for homepage
-    Route::resource('/homepage', HomepageController::class)->only('index', 'edit', 'update');
     Route::get('/homepage-intro', [HomePageIntroController::class, "edit"])->name('homepage-intro.edit');
     Route::put('/homepage-intro', [HomePageIntroController::class, "update"])->name('homepage-intro.edit');
 

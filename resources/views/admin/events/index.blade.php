@@ -1,6 +1,6 @@
 <x-app-layout>
-    @section('page-title','Event Manager')
-    @section('page-slug','Manage Events Board')
+    @section('page-title', 'Event Manager')
+    @section('page-slug', 'Manage Events Board')
 
     <!-- data -->
     <div>
@@ -8,7 +8,9 @@
             <!-- <h3 class="tile-title">Condensed Table</h3> -->
             <div class=" mb-3">
                 @can('event_create')
-                <a href="{{route('admin.event.create')}}" class="btn btn-primary">{{__('Create')}}</a>
+                    <a href="{{ route('admin.event.create') }}" class="btn btn-primary">
+                        <i class="fas fa fa-plus"></i> Create
+                    </a>
                 @endcan
             </div>
             <table class="table table-sm">
@@ -20,69 +22,36 @@
                         <th>Date</th>
                         <th>Create</th>
                         <th>Publish</th>
-                        <th>Status</th>
-                        @canany(['event_access','event_edit','event_delete'])
-                        <th>Action</th>
+                        @canany(['event_access', 'event_edit', 'event_delete'])
+                            <th>Action</th>
                         @endcanany
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($events as $event)
-                    <tr>
-                        <td>{{$event->id}}</td>
-                        <td>{{ Illuminate\Support\Str::limit($event->title,40)}}</td>
-                        <td>{{ Illuminate\Support\Str::limit($event->event_place,20)}}</td>
-                        <td>{{$event->event_date}}</td>
-                        <td>{{$event->created_at->diffForHumans()}}</td>
-                        <td>
-                            @if(!is_null($event->publish))
-                            <span class="badge badge-info">{{App\Utilities\AppHelper::get_time_ago((int)$event->publish)}}</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if(is_null($event->deleted_at))
-                            <span class="badge badge-success">{{__("Active")}}</span>
-                            @else
-                            <span class="badge badge-danger">{{__('Deleted')}}</span>
-                            @endif
-                        </td>
-                        @if(is_null($event->deleted_at))
-
-                        @canany(['event_access','event_edit','event_delete'])
-                        <td>
-                            @can('event_access')
-                            <a href="{{route('admin.event.show',$event)}}" class="btn btn-sm btn-success"><i class="fa fa-eye" aria-hidden="true"></i></a>
-                            @endcan
-                            @can('event_edit')
-                            <a href="{{route('admin.event.edit',$event)}}" class="btn btn-sm btn-info"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
-                            @endcan
-                            @can('event_delete')
-                            <form action="{{route('admin.event.destroy',$event)}}" method="POST" onsubmit="return confirm('Are You Sure');" style="display: inline-block;">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn btn-sm btn-danger">
-                                    <i class="fa fa-trash-o" aria-hidden="true"></i>
+                    @foreach ($events as $event)
+                        <tr>
+                            <td>{{ $event->id }}</td>
+                            <td>{{ Illuminate\Support\Str::limit($event->title, 40) }}</td>
+                            <td>{{ Illuminate\Support\Str::limit($event->event_place, 20) }}</td>
+                            <td>{{ $event->event_date }}</td>
+                            <td>{{ $event->created_at->diffForHumans() }}</td>
+                            <td>
+                                @if ($event->is_publish)
+                                    <span class="badge badge-success">Published</span>
+                                @else
+                                    <span class="badge badge-secondary">Draft</span>
+                                @endif
+                            </td>
+                            <td>
+                                <a href="{{ route('admin.event.show', $event) }}" class="btn btn-sm btn-success">View</a>
+                                <a href="{{ route('admin.event.edit', $event) }}" class="btn btn-sm btn-info">Edit</a>
+                                <button type="button" class="btn btn-sm btn-danger" data-toggle="modal"
+                                    data-target="#deleteModal" data-id="{{ $event->id }}"
+                                    data-action="{{ route('admin.event.destroy', $event) }}">
+                                    Delete
                                 </button>
-                            </form>
-                            @endcan
-                        </td>
-                        @endcanany
-                        @else
-                        <td>
-                            @can('event_restore')
-                            <form action="{{route('admin.event.restore')}}" method="POST" onsubmit="return confirm('Are You Sure');" style="display: inline-block;">
-                                @csrf
-                                @method('put')
-                                <input type="hidden" name="delete_id" value="{{$event->id}}">
-                                <button type="submit" class="btn btn-sm btn-info">
-                                    <i class="fa fa-retweet" title="Restore" aria-hidden="true"></i>
-                                </button>
-                            </form>
-                            @endcan
-                        </td>
-                        @endif
-
-                    </tr>
+                            </td>
+                        </tr>
                     @endforeach
                 </tbody>
             </table>
@@ -96,5 +65,42 @@
             </div>
         </div>
     </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete this event? This action cannot be undone.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <form id="deleteForm" method="POST" style="display: inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section('page-script')
+        <script>
+            $('#deleteModal').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget);
+                var action = button.data('action');
+                var modal = $(this);
+                modal.find('#deleteForm').attr('action', action);
+            });
+        </script>
+    @endsection
 
 </x-app-layout>

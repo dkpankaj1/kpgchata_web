@@ -120,9 +120,7 @@
         }
     </style>
 
-
     <!-- START IMAGE SLIDER -->
-
     <div class="container mt-4">
         <div class="row">
             <div class="col-xl-8 mb-3 p-0">
@@ -136,9 +134,7 @@
                     <div class="carousel-inner">
                         @foreach ($sliders as $slider)
                             <div class="carousel-item @if ($slider->order == 0) active @endif">
-                                <img class="d-block w-100"
-                                    src="{{ $slider->getFirstMediaUrl('image-slider', 'image-slider') }}"
-                                    alt="First slide">
+                                <img class="d-block w-100" src="{{ $slider->image_url }}" alt="First slide">
                                 <div class="carousel-caption d-none d-md-block">
                                     {{-- @if (isset($slider->caption))
                                 {!! $slider->caption!!}
@@ -229,14 +225,11 @@
                             </div><!-- section title end -->
                         </div>
                     </div>
-
                 </div>
                 <!-- row end -->
-
             </div>
         </section>
         <!-- aboutus-section end -->
-
 
         <div class="container-fluid  my-3">
             <div class="container py-5 ">
@@ -291,10 +284,8 @@
             </div>
         </div>
 
-
-
         <!-- best student -->
-        {{-- <section class="only-testimonial-section  bg-img8 clearfix p-3">
+        <section class="only-testimonial-section  bg-img8 clearfix p-3">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
@@ -317,7 +308,8 @@
                                 <div class="featured-thumbnail">
                                     <!-- featured-thumbnail -->
                                     <img class="img-fluid"
-                                        src="{{ $student->getFirstMediaUrl('best-student', 'avatar') }}" alt="">
+                                        src="{{ $student->getFirstMediaUrl('best-student', 'avatar') }}"
+                                        alt="">
 
                                     <div class="ttm-box-view-overlay"></div>
                                 </div>
@@ -346,8 +338,7 @@
                 </div>
                 <!-- row end-->
             </div>
-        </section> --}}
-
+        </section>
 
         <!-- fid-section -->
         <section class="ttm-row fid_2-section ttm-bgcolor-darkgrey ttm-bg ttm-bgimage-yes bg-img10 clearfix py-2">
@@ -407,8 +398,7 @@
                                 <div class="featured-imagebox featured-imagebox-blog border">
                                     <div class="featured-thumbnail border-bottom">
                                         <!-- featured-thumbnail -->
-                                        <img class="img-fluid" src="{{ $event->getFirstMediaUrl('banner', 'card') }}"
-                                            alt="">
+                                        <img class="img-fluid" src="{{ $event->image_url }}" alt="">
                                         <div class="ttm-blog-overlay-iconbox">
                                             <a href="{{ route('events.show', $event) }}"><i
                                                     class="ti ti-plus"></i></a>

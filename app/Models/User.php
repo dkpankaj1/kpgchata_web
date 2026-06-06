@@ -54,4 +54,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(ImageSlider::class);
     }
+    public function getAvatarAttribute()
+    {
+        return asset('static/techwizi_fi.png');
+    }
 }

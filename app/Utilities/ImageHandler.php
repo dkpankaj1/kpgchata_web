@@ -11,13 +11,32 @@ class ImageHandler
     protected $folder;
     protected $folderName;
 
+    protected function resizeImage($image, ?int $width = null, ?int $height = null)
+    {
+        if ($width === null && $height === null) {
+            return $image;
+        }
+
+        return $image->resize($width, $height, function ($constraint) {
+            $constraint->aspectRatio();
+            $constraint->upsize();
+        });
+    }
+
+    protected function fitImage($image, int $width, int $height)
+    {
+        return $image->fit($width, $height, function ($constraint) {
+            $constraint->upsize();
+        });
+    }
+
     public function __construct(string $folderName)
     {
         $this->folderName = $folderName;
         $this->folder = public_path('uploads/' . $folderName);
     }
 
-    public function upload(UploadedFile $file, ?int $width = null, ?int $height = null): ?string
+    public function upload(UploadedFile $file, ?int $width = null, ?int $height = null, bool $fit = false): ?string
     {
         if (!$file->isValid()) {
             return null;
@@ -34,8 +53,10 @@ class ImageHandler
 
             $image = Image::make($file->getRealPath());
 
-            if ($width !== null || $height !== null) {
-                $image->resize($width, $height);
+            if ($fit && $width !== null && $height !== null) {
+                $image = $this->fitImage($image, $width, $height);
+            } else {
+                $image = $this->resizeImage($image, $width, $height);
             }
 
             $image->save($fullPath);

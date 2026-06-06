@@ -15,12 +15,10 @@ return new class extends Migration
     {
         Schema::create('image_sliders', function (Blueprint $table) {
             $table->id();
+            $table->string('image');
             $table->integer('order')->nullable();
             $table->text('caption')->nullable();
-            $table->string('publish')->nullable()->default(NULL);
-            $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->softDeletes();
+            $table->boolean('is_publish')->default(false);
             $table->timestamps();
         });
     }

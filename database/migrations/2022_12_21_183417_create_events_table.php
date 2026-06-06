@@ -20,11 +20,9 @@ return new class extends Migration
             $table->string('event_place')->nullable();
             $table->string('event_date');
             $table->string('summary')->nullable();
-            $table->string('body')->nullable();
-            $table->string('publish')->nullable()->default(NULL);
-            $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->softDeletes();
+            $table->text('body')->nullable();
+            $table->string('image')->nullable();
+            $table->boolean('is_publish')->default(false);
             $table->timestamps();
         });
     }

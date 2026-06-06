@@ -3,16 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\RestoreImageSliderRequest;
 use App\Http\Requests\StoreImageSliderRequest;
 use App\Http\Requests\UpdateImageSliderRequest;
 use App\Models\ImageSlider;
-use App\Models\User;
+use App\Utilities\ImageHandler;
 use Illuminate\Http\Request;
-
-
-use App\Utilities\AppHelper;
-use Illuminate\Support\Facades\Auth;
 
 class ImageSliderController extends Controller
 {
@@ -23,9 +18,8 @@ class ImageSliderController extends Controller
      */
     public function index()
     {
-        AppHelper::checkPermission('image_slider_access');
         try {
-            return view('admin.imageslider.index', ['imageSliders' => ImageSlider::orderBy('order', 'asc')->paginate(10)]);
+            return view('admin.image-slider.index', ['imageSliders' => ImageSlider::orderBy('order', 'asc')->paginate(10)]);
         } catch (\Exception $e) {
             return view('admin.error.error', ['error' => $e->getMessage()]);
         }
@@ -38,9 +32,8 @@ class ImageSliderController extends Controller
      */
     public function create()
     {
-        AppHelper::checkPermission('image_slider_create');
         try {
-            return view('admin.imageslider.create');
+            return view('admin.image-slider.create');
         } catch (\Exception $e) {
             return view('admin.error.error', ['error' => $e->getMessage()]);
         }
@@ -54,22 +47,30 @@ class ImageSliderController extends Controller
      */
     public function store(StoreImageSliderRequest $request)
     {
-        // prepare data 
+        $imageHandler = new ImageHandler('image-slider');
+        $imagePath = $imageHandler->upload($request->file('images'), 966, 425, true);
+
+        if (!$imagePath) {
+            return redirect()->back()->with('error', 'Image upload failed.');
+        }
+
         $data = [
+            'image'     => $imagePath,
             'order'     => ((int)ImageSlider::max('order') + 1) ?? 0,
-            'caption'   => $request->caption ?? NULL,
-            'publish'   => !isset($request->publish) ? NULL : time(),
-            'user_id'   => Auth::user()->id
+            'caption'   => $request->caption ?? null,
+            'is_publish' => !isset($request->publish) ? false : true,
         ];
 
         try {
             if ($imageSlider = ImageSlider::create($data)) {
-                $imageSlider->addMediaFromRequest('images')->toMediaCollection('image-slider');
-                return  redirect()->route('admin.image-slider.index')->with('success', 'Data Update Success.');
+                return redirect()->route('admin.image-slider.index')->with('success', 'Data Store Success.');
             } else {
-                return  redirect()->back()->with('error', 'Somthing went wrong');
+                // cleanup uploaded image if model creation fails
+                $imageHandler->delete($imagePath);
+                return redirect()->back()->with('error', 'Something went wrong');
             }
         } catch (\Exception $e) {
+            $imageHandler->delete($imagePath);
             return view('admin.error.error', ['error' => $e->getMessage()]);
         }
     }
@@ -82,9 +83,8 @@ class ImageSliderController extends Controller
      */
     public function show(ImageSlider $imageSlider)
     {
-        AppHelper::checkPermission('image_slider_access');
         try {
-            return view('admin.imageslider.show' , ['imageSlider' => $imageSlider]);
+            return view('admin.image-slider.show', ['imageSlider' => $imageSlider]);
         } catch (\Exception $e) {
             return view('admin.error.error', ['error' => $e->getMessage()]);
         }
@@ -98,9 +98,8 @@ class ImageSliderController extends Controller
      */
     public function edit(ImageSlider $imageSlider)
     {
-        AppHelper::checkPermission('image_slider_edit');
         try {
-            return view('admin.imageslider.edit', ['imageSlider' => $imageSlider]);
+            return view('admin.image-slider.edit', ['imageSlider' => $imageSlider]);
         } catch (\Exception $e) {
             return view('admin.error.error', ['error' => $e->getMessage()]);
         }
@@ -115,21 +114,26 @@ class ImageSliderController extends Controller
      */
     public function update(UpdateImageSliderRequest $request, ImageSlider $imageSlider)
     {
-        // try {
-            // prepare data
-            $data = [
-                'caption'   => $request->caption ?? $imageSlider->caption,
-                'publish'   => !isset($request->publish) ? NULL : ($imageSlider->publish ?? time())
-            ];
+        $data = [
+            'caption'   => $request->caption ?? $imageSlider->caption,
+            'is_publish' => !isset($request->publish) ? false : ($imageSlider->is_publish ?? true),
+        ];
 
-            if ($imageSlider->update($data))
-                return  redirect()->route('admin.image-slider.index')->with('success', 'Data Update Success.');
+        // handle image upload if new file provided
+        if ($request->hasFile('images')) {
+            $imageHandler = new ImageHandler('image-slider');
+            $imagePath = $imageHandler->upload($request->file('images'), 966, 425, true);
+            if ($imagePath) {
+                // delete old image
+                $imageHandler->delete($imageSlider->image);
+                $data['image'] = $imagePath;
+            }
+        }
 
-            return  redirect()->back()->with('error', 'Something went wrong');
-        // } catch (\Exception $e) {
-        //     abort(404, $e);
-        // }
-        
+        if ($imageSlider->update($data))
+            return redirect()->route('admin.image-slider.index')->with('success', 'Data Update Success.');
+
+        return redirect()->back()->with('error', 'Something went wrong');
     }
 
     /**
@@ -140,10 +144,11 @@ class ImageSliderController extends Controller
      */
     public function destroy(ImageSlider $imageSlider)
     {
-        AppHelper::checkPermission('image_slider_delete');
         try {
+            $imageHandler = new ImageHandler('image-slider');
             if ($imageSlider->delete()) {
-                return  redirect()->back()->with('success', 'Data Delete Success.');
+                $imageHandler->delete($imageSlider->image);
+                return redirect()->back()->with('success', 'Data Delete Success.');
             } else {
                 return  redirect()->back()->with('error', 'Something went wrong');
             }
@@ -160,7 +165,7 @@ class ImageSliderController extends Controller
         $arr = [];
         foreach ($request->order as $index => $value) {
             $imageSlider = ImageSlider::find($value)->update(['order' => $index]);
-            $arr['index_'.$index] = $value;
+            $arr['index_' . $index] = $value;
         }
         return $arr;
     }

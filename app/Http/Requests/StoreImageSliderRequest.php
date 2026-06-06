@@ -15,7 +15,6 @@ class StoreImageSliderRequest extends FormRequest
      */
     public function authorize()
     {
-        AppHelper::checkPermission('image_slider_create');
         return true;
     }
 
@@ -29,7 +28,7 @@ class StoreImageSliderRequest extends FormRequest
         return [
             'caption'   => ["nullable", "string"],
             'publish'   => ["nullable"],
-            'images'    => ["required", "image", "mimes:jpeg,png,jpg,gif", "max:2048"]
+            'images'    => ["required", "mimes:jpeg,png,jpg,gif", "max:2048"]
         ];
     }
 }

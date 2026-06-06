@@ -14,7 +14,6 @@ class UpdateImageSliderRequest extends FormRequest
      */
     public function authorize()
     {
-        AppHelper::checkPermission('image_slider_edit');
         return true;
     }
 
@@ -28,6 +27,7 @@ class UpdateImageSliderRequest extends FormRequest
         return [
             'caption'   => ["nullable", "string"],
             'publish'   => ["nullable"],
+            'images'    => ["nullable", "image", "mimes:jpeg,png,jpg,gif", "max:2048"],
         ];
     }
 }

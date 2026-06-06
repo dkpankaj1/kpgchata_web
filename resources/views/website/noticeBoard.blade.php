@@ -1,9 +1,4 @@
 <x-website-layout>
-
-    @section('page-css')
-        <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/custom-breadcrumb.css') }}" />
-    @endsection
-
     <div class="custom-breadcrumb">
         <div class="container">
             <h1 class="custom-breadcrumb__title">Notice Board</h1>
@@ -14,7 +9,6 @@
             </div>
         </div>
     </div>
-
 
     <div class="site-main" style="padding: 50px 0px">
         <section class="element-row element-style clearfix">
