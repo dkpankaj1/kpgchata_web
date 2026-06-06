@@ -4,21 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\AboutUs;
 use Illuminate\Http\Request;
+use App\Models\AcademyMenu;
+use App\Models\Administration;
+use App\Models\MandatoryDisclosures;
 use App\Models\NoticeBoard;
-use App\Models\DeskMsg;
 use App\Models\ImageSlider;
 use App\Models\HomePageIntro;
 use App\Models\BestStudent;
 use App\Models\ContectUs;
 use App\Models\Event;
-use App\Models\Faculty;
-use App\Models\Fect;
+use App\Models\Fact;
 use App\Models\Gallery;
 use App\Models\AdmissionMenu;
-use App\Models\GeneralSetting;
 use App\Models\StudentRegistration;
-use App\Models\Testmonial;
-use App\Models\KeyValue;
+use App\Models\Testimonial;
 use App\Models\RazorPayPayment;
 use Razorpay\Api\Api;
 
@@ -31,19 +30,20 @@ class WebsiteController extends Controller
     }
     public function academy_rule()
     {
-        $data = KeyValue::where(['_key' => 'academy_rule'])->first();
-        return view('website.academy-rule', ['academy_rule' =>  $data]);
+        $data = AcademyMenu::where('menu', 'academy-rule')->firstOrFail();
+        return view('website.academy-rule', ['academy_rule' => $data]);
     }
     public function academyCalender()
     {
-        return view('website.calender', ['calender' => GeneralSetting::where('slug', 'academy-calender')->first()]);
+        $data = AcademyMenu::where('menu', 'academy-calendar')->firstOrFail();
+        return view('website.calender', ['calender' => $data]);
     }
 
-    public function academyTour()
+    public function facility()
     {
-        return view('website.tour', ['tour' => GeneralSetting::where('slug', 'academy-tour')->first()]);
+        $data = AcademyMenu::where('menu', 'facility')->firstOrFail();
+        return view('website.facility', ['facility' => $data]);
     }
-
 
     public function contectUs()
     {
@@ -69,11 +69,6 @@ class WebsiteController extends Controller
         return redirect()->back()->with('error', 'Oops!! something went wrong');
     }
 
-    public function desk(DeskMsg $desk)
-    {
-        return view('website.desk', ['desk' => $desk]);
-    }
-
     public function events()
     {
         return view('website.events', ['events' => Event::latest()->whereNotNull('publish')->get()]);
@@ -86,12 +81,8 @@ class WebsiteController extends Controller
 
     public function faculty()
     {
-        return view('website.faculty', ['facultys' => Faculty::latest()->paginate(6)]);
-    }
-
-    public function facultyShow(Faculty $faculty)
-    {
-        return view('website.facultyShow', ['faculty' => $faculty]);
+        $data = AcademyMenu::where('menu', 'faculty')->firstOrFail();
+        return view('website.faculty', ['faculty' => $data]);
     }
 
     public function gallery(Gallery $gallery)
@@ -104,10 +95,12 @@ class WebsiteController extends Controller
         $data['about']          = HomePageIntro::find(1);
         $data['bestStudents']   = BestStudent::latest()->whereNotNull('publish')->get();
         $data['events']         = Event::latest()->whereNotNull('publish')->get();
-        $data['fects']          = Fect::latest()->get();
+        $data['facts']          = Fact::latest()->get();
         $data['notices']        = NoticeBoard::where('is_publish', true)->latest()->take(4)->get();
         $data['sliders']        = ImageSlider::whereNotNull('publish')->orderBy('order', 'asc')->get();
-        $data['testmonials']    = Testmonial::all();
+        $data['testimonials']    = Testimonial::all();
+        $data['director']       = Administration::where('title', 'director')->first();
+        $data['principal']      = Administration::where('title', 'principal')->first();
 
         return view('website.index', $data);
     }
@@ -128,6 +121,27 @@ class WebsiteController extends Controller
         return view('website.noticeBoard-single', [
             'notice' => $notice,
             'recentNotices' => $recentNotices,
+        ]);
+    }
+
+    public function mandatoryDisclosures()
+    {
+        return view('website.mandatory-disclosures', [
+            'disclosures' => MandatoryDisclosures::where('is_publish', true)->latest()->get(),
+        ]);
+    }
+
+    public function mandatoryDisclosuresShow(MandatoryDisclosures $disclosure)
+    {
+        $recentDisclosures = MandatoryDisclosures::where('is_publish', true)
+            ->where('id', '!=', $disclosure->id)
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('website.mandatory-disclosures-single', [
+            'disclosure' => $disclosure,
+            'recentDisclosures' => $recentDisclosures,
         ]);
     }
 
@@ -201,13 +215,20 @@ class WebsiteController extends Controller
         return view('website.admission.process', ['data' => AdmissionMenu::where('menu', 'admission-process')->first()]);
     }
 
-    public function feeStructure()
-    {
-        return view('website.admission.fee', ['data' => AdmissionMenu::where('menu', 'fee-structure')->first()]);
-    }
-
     public function studentInstruction()
     {
         return view('website.admission.instruction', ['data' => AdmissionMenu::where('menu', 'student-instruction')->first()]);
+    }
+
+    public function directorDesk()
+    {
+        $data = Administration::where('title', 'director')->firstOrFail();
+        return view('website.director-desk', ['director' => $data]);
+    }
+
+    public function principalDesk()
+    {
+        $data = Administration::where('title', 'principal')->firstOrFail();
+        return view('website.principal-desk', ['principal' => $data]);
     }
 }

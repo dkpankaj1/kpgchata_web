@@ -5,10 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 use App\Models\AboutUs;
-use App\Models\AcademySession;
-use App\Models\Homepage;
 use App\Models\HomePageIntro;
-use App\Models\KeyValue;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -26,14 +23,6 @@ class DatabaseSeeder extends Seeder
         $this->call(UsersSeeder::class);
         $this->call(GeneralSettingSeeder::class);
 
-        // Academy Session Migration
-        $ac_session = ['2020', '2021', '2022', '2023', '2024', '2025'];
-        foreach ($ac_session as $year)
-            AcademySession::create(['academy_session' => $year]);
-
-
-        // key value Migration
-        KeyValue::create(['_key' => 'academy_rule', '_value' => 'null']);
 
 
         // homepage intro migration

@@ -1,52 +1,218 @@
 <x-website-layout>
-    <div class="ttm-page-title-row">
+    @section('page-css')
+        <link rel="stylesheet" type="text/css" href="{{ asset('assets/website/css/custom-breadcrumb.css') }}" />
+    @endsection
+
+    <div class="custom-breadcrumb">
         <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="title-box text-left">
-                        <div class="page-title-heading">
-                            <h1 class="title">Academy Calender</h1>
-                        </div><!-- /.page-title-captions -->
-                        <div class="breadcrumb-wrapper">
-                            <span>
-                                <a title="Homepage" href="{{route('index')}}"><i class="ti ti-home"></i>&nbsp;&nbsp;Home</a>
-                            </span>
-                            <span class="ttm-bread-sep">&nbsp; : : &nbsp;</span>
-                            <span>Academy Calende</span>
-                        </div>
-                    </div>
-                </div><!-- /.col-md-12 -->
-            </div><!-- /.row -->
-        </div><!-- /.container -->
+            <h1 class="custom-breadcrumb__title">{{ $calender->title ?: 'Academy Calendar' }}</h1>
+            <div class="custom-breadcrumb__nav" aria-label="breadcrumb">
+                <a href="{{ route('index') }}">Home</a>
+                <span class="custom-breadcrumb__sep">/</span>
+                <span class="custom-breadcrumb__current">{{ $calender->title ?: 'Academy Calendar' }}</span>
+            </div>
+        </div>
     </div>
 
-    <!--site-main start-->
-    <div class="site-main">
-        <section class="ttm-row blog-section clearfix">
-            <div class="container">
-    
-                <section class="ttm-row project-single-section clearfix">
-                    <div class="container">
-                        <!-- row -->
-                        <div class="row">
-                            <div class="col-12 text-justify">
-                                <iframe src="{{$calender->getFirstMediaUrl('generalsetting')}}" width="800" height="600"></iframe>
-                                <hr>
-                                @if(!is_null($calender->getFirstMedia('generalsetting')))
-                                <a href="{{$calender->getFirstMediaUrl('generalsetting')}}" class="btn btn-primary" target="_blank">Download</a>
+    <div class="site-main" style="padding: 50px 0px">
+        <section class="element-row element-style clearfix">
+            <div class="container mb-4">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="notice-panel notice-detail-panel">
+                            @if ($calender->title)
+                                <h2 class="notice-detail-title">{{ $calender->title }}</h2>
+                            @endif
+
+                            @if ($calender->body)
+                                <div class="notice-detail-body text-justify mb-4">
+                                    {!! $calender->body !!}
+                                </div>
+                            @endif
+
+                            @if ($calender->document)
+                                @php
+                                    $docUrl = asset('uploads/' . $calender->document);
+                                    $isPdf = \Illuminate\Support\Str::endsWith(strtolower($calender->document), '.pdf');
+                                @endphp
+
+                                @if ($isPdf)
+                                    <div class="pdf-viewer-container" id="pdfViewerContainer" style="margin:20px 0;">
+                                        <div class="pdf-toolbar">
+                                            <button id="pdfPrev" disabled>&laquo; Prev</button>
+                                            <span class="page-info">
+                                                Page <span id="pdfCurrentPage">0</span> / <span
+                                                    id="pdfTotalPages">0</span>
+                                            </span>
+                                            <button id="pdfNext" disabled>Next &raquo;</button>
+                                        </div>
+                                        <div class="pdf-canvas-wrapper" id="pdfCanvasWrapper">
+                                            <div class="pdf-loading" id="pdfLoading">
+                                                <div class="spinner"></div>
+                                                <p>Loading PDF document...</p>
+                                            </div>
+                                            <canvas id="pdfCanvas" style="display:none;"></canvas>
+                                        </div>
+                                    </div>
                                 @endif
-                            </div>
+
+                                <div class="notice-detail-actions mt-3">
+                                    <a href="{{ $docUrl }}" class="btn notice-btn notice-btn-download"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="fa fa-download"></i> Download
+                                    </a>
+                                </div>
+                            @else
+                                <p class="text-muted">No calendar document uploaded yet.</p>
+                            @endif
                         </div>
-                        <!-- row end-->
-
                     </div>
-                </section>
-
+                </div>
             </div>
         </section>
     </div>
 
-    <!--site-main end-->
+    @if ($calender->document && \Illuminate\Support\Str::endsWith(strtolower($calender->document), '.pdf'))
+        @section('page-script')
+            <style>
+                .pdf-viewer-container {
+                    background: #f5f5f5;
+                    border: 1px solid #ddd;
+                    border-radius: 6px;
+                    overflow: hidden
+                }
 
-    <br><br><br>
+                .pdf-toolbar {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 12px;
+                    padding: 10px 16px;
+                    background: #323639;
+                    color: #fff;
+                    font-size: 14px
+                }
+
+                .pdf-toolbar button {
+                    background: #fff;
+                    border: none;
+                    color: #323639;
+                    padding: 6px 14px;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    font-size: 13px
+                }
+
+                .pdf-toolbar button:hover {
+                    background: #e0e0e0
+                }
+
+                .pdf-toolbar button:disabled {
+                    opacity: .4;
+                    cursor: not-allowed
+                }
+
+                .pdf-toolbar .page-info {
+                    min-width: 80px;
+                    text-align: center
+                }
+
+                .pdf-canvas-wrapper {
+                    display: flex;
+                    justify-content: center;
+                    padding: 20px;
+                    overflow: auto
+                }
+
+                .pdf-canvas-wrapper canvas {
+                    max-width: 100%;
+                    height: auto !important;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, .15)
+                }
+
+                .pdf-loading {
+                    text-align: center;
+                    padding: 60px 20px;
+                    color: #888;
+                    font-size: 15px
+                }
+
+                .pdf-loading .spinner {
+                    display: inline-block;
+                    width: 36px;
+                    height: 36px;
+                    border: 3px solid #ddd;
+                    border-top-color: #1e2637;
+                    border-radius: 50%;
+                    animation: pdf-spin .8s linear infinite;
+                    margin-bottom: 10px
+                }
+
+                @keyframes pdf-spin {
+                    to {
+                        transform: rotate(360deg)
+                    }
+                }
+            </style>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+            <script>
+                (function() {
+                    const url = '{{ $docUrl }}';
+                    let pdfDoc = null,
+                        currentPage = 1,
+                        totalPages = 0;
+                    const scale = 1.5;
+                    const canvas = document.getElementById('pdfCanvas');
+                    const ctx = canvas.getContext('2d');
+                    const loadingEl = document.getElementById('pdfLoading');
+                    const prevBtn = document.getElementById('pdfPrev');
+                    const nextBtn = document.getElementById('pdfNext');
+                    const currentPageEl = document.getElementById('pdfCurrentPage');
+                    const totalPagesEl = document.getElementById('pdfTotalPages');
+                    pdfjsLib.GlobalWorkerOptions.workerSrc =
+                        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+                    function renderPage(num) {
+                        pdfDoc.getPage(num).then(function(page) {
+                            const viewport = page.getViewport({
+                                scale: scale
+                            });
+                            canvas.height = viewport.height;
+                            canvas.width = viewport.width;
+                            page.render({
+                                canvasContext: ctx,
+                                viewport: viewport
+                            }).promise.then(function() {
+                                loadingEl.style.display = 'none';
+                                canvas.style.display = 'block';
+                            });
+                        });
+                        currentPageEl.textContent = num;
+                        prevBtn.disabled = (num <= 1);
+                        nextBtn.disabled = (num >= totalPages);
+                    }
+                    pdfjsLib.getDocument(url).promise.then(function(pdf) {
+                        pdfDoc = pdf;
+                        totalPages = pdf.numPages;
+                        totalPagesEl.textContent = totalPages;
+                        renderPage(currentPage);
+                    }).catch(function(err) {
+                        loadingEl.innerHTML = '<p style="color:#c00;">Failed to load PDF.</p>';
+                        console.error('PDF.js error:', err);
+                    });
+                    prevBtn.addEventListener('click', function() {
+                        if (currentPage <= 1) return;
+                        currentPage--;
+                        renderPage(currentPage);
+                    });
+                    nextBtn.addEventListener('click', function() {
+                        if (currentPage >= totalPages) return;
+                        currentPage++;
+                        renderPage(currentPage);
+                    });
+                })();
+            </script>
+        @endsection
+    @endif
 </x-website-layout>

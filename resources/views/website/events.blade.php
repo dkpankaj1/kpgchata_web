@@ -1,7 +1,7 @@
 <x-website-layout>
     <div class="custom-breadcrumb">
         <div class="container">
-            <h1 class="custom-breadcrumb__title">Notice Board</h1>
+            <h1 class="custom-breadcrumb__title">Events & Activity</h1>
             <div class="custom-breadcrumb__nav" aria-label="breadcrumb">
                 <a href="{{ route('index') }}">Home</a>
                 <span class="custom-breadcrumb__sep">/</span>

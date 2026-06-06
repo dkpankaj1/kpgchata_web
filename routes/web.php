@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AboutUsController;
-use App\Http\Controllers\Admin\AcademyRuleController;
+use App\Http\Controllers\Admin\AcademyMenuController;
 use App\Http\Controllers\Admin\AdmissionMenuController;
 use App\Http\Controllers\Admin\BestStudentController;
 use App\Http\Controllers\Admin\ContectUsController;
@@ -10,17 +10,17 @@ use App\Http\Controllers\Admin\NoticeBoardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\DownloadMediaController;
-use App\Http\Controllers\Admin\DeskMsgController;
-use App\Http\Controllers\Admin\FacultyController;
-use App\Http\Controllers\Admin\FectController;
+use App\Http\Controllers\Admin\FactController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\GalleryImageController;
 use App\Http\Controllers\Admin\GeneralSettingController;
 use App\Http\Controllers\Admin\HomePageIntroController;
 use App\Http\Controllers\Admin\ImageSliderController;
+use App\Http\Controllers\Admin\MandatoryDisclouserController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\TestminialController;
+use App\Http\Controllers\Admin\AdministrationController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\StudentRegistrationController;
 use App\Http\Controllers\WebsiteController;
@@ -39,22 +39,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('storage-link', function () {
-    Artisan::call('storage:link');
-    echo "success";
-});
-Route::get('migrate', function () {
-    Artisan::call('migrate:fresh --seed');
-    echo "success";
-});
-
 
 Route::get('/', [WebsiteController::class, 'index'])->name('index');
 
 Route::get('/about-us', [WebsiteController::class, 'about'])->name('about');
+Route::get('/director-desk', [WebsiteController::class, 'directorDesk'])->name('director-desk');
+Route::get('/principal-desk', [WebsiteController::class, 'principalDesk'])->name('principal-desk');
+
 Route::get('/academy-rules', [WebsiteController::class, 'academy_rule'])->name('academy-rules');
 Route::get('/academy-calender', [WebsiteController::class, 'academyCalender'])->name('academy-calender');
-Route::get('/academy-tour', [WebsiteController::class, 'academyTour'])->name('academy-tour');
+Route::get('/faculty', [WebsiteController::class, 'faculty'])->name('faculty');
+Route::get('/facility', [WebsiteController::class, 'facility'])->name('facility');
 
 Route::get('/admission-process', [WebsiteController::class, 'admissionProcess'])->name('admission-process');
 Route::get('/fee-structure', [WebsiteController::class, 'feeStructure'])->name('fee-structure');
@@ -64,19 +59,17 @@ Route::get('/student-instruction', [WebsiteController::class, 'studentInstructio
 Route::get('/contect', [WebsiteController::class, 'contectUs'])->name('contect');
 Route::post('/contect', [WebsiteController::class, 'contectUsStore'])->name('contect');
 
-Route::get('/desk/{desk:slug}/messege', [WebsiteController::class, 'desk'])->name('desk');
-
 Route::get('/events', [WebsiteController::class, 'events'])->name('events');
 Route::get('/events/{event:slug}', [WebsiteController::class, 'eventsShow'])->name('events.show');
-
-Route::get('/faculty', [WebsiteController::class, 'faculty'])->name('faculty');
-Route::get('/faculty/{faculty}', [WebsiteController::class, 'facultyShow'])->name('faculty.show');
 
 
 Route::get('/gallery/{gallery:slug}', [WebsiteController::class, 'gallery'])->name('gallery.show');
 
 Route::get('/notice-board', [WebsiteController::class, 'noticeBoard'])->name('notice-board');
 Route::get('/notice-board/{notice:slug}', [WebsiteController::class, 'noticeBoardShow'])->name('notice-board.show');
+
+Route::get('/mandatory-disclosures', [WebsiteController::class, 'mandatoryDisclosures'])->name('mandatory-disclosures');
+Route::get('/mandatory-disclosures/{disclosure:name}', [WebsiteController::class, 'mandatoryDisclosuresShow'])->name('mandatory-disclosures.show');
 
 Route::get('admission/registration', [WebsiteController::class, 'registrationCreate'])->name('admission.registration');
 Route::post('admission/registration', [WebsiteController::class, 'registrationStore'])->name('admission.registration');
@@ -94,9 +87,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/about-us', [AboutUsController::class, "edit"])->name('about-us.edit');
     Route::put('/about-us', [AboutUsController::class, "update"])->name('about-us.edit');
 
-    // route for academy rule
-    Route::get('/academy-rules/edit', [AcademyRuleController::class, 'edit'])->name('academy-rule.edit');
-    Route::put('/academy-rules/edit', [AcademyRuleController::class, 'update'])->name('academy-rule.edit');
+    // route for academy menus (calendar, faculty, rules, facility)
+    Route::get('/academy/calendar', [AcademyMenuController::class, 'editAcademyCalendarSection'])->name('academy.calendar.edit');
+    Route::put('/academy/calendar', [AcademyMenuController::class, 'updateAcademyCalendarSection'])->name('academy.calendar.edit');
+    Route::get('/academy/faculty', [AcademyMenuController::class, 'editFacultySection'])->name('academy.faculty.edit');
+    Route::put('/academy/faculty', [AcademyMenuController::class, 'updateFacultySection'])->name('academy.faculty.edit');
+    Route::get('/academy/rule', [AcademyMenuController::class, 'editAcademyRuleSection'])->name('academy.rule.edit');
+    Route::put('/academy/rule', [AcademyMenuController::class, 'updateAcademyRuleSection'])->name('academy.rule.edit');
+    Route::get('/academy/facility', [AcademyMenuController::class, 'editFacilitySection'])->name('academy.facility.edit');
+    Route::put('/academy/facility', [AcademyMenuController::class, 'updateFacilitySection'])->name('academy.facility.edit');
 
     // route for best student
     Route::resource('/best-student', BestStudentController::class);
@@ -105,19 +104,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('query', [ContectUsController::class, 'index'])->name('query');
     Route::get('query/{query}', [ContectUsController::class, 'show'])->name('query.show');
 
-    // route for best desk msg
-    Route::resource('/desk', DeskMsgController::class);
-
     // route for event
     Route::put('/event/restore', [EventController::class, 'restore'])->name('event.restore');
     Route::delete('/event/{event}/media', [EventController::class, 'destroy_media'])->name('event.destroy.media');
     Route::resource('/event', EventController::class);
 
-    // route for fect
-    Route::resource('/fects', FectController::class);
-
-    // route for fect
-    Route::resource('/faculty', FacultyController::class);
+    // route for fact
+    Route::resource('/facts', FactController::class);
 
     // route for gallery
     Route::resource('/gallery', GalleryController::class);
@@ -146,6 +139,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // route for notice
     Route::resource('/notice', NoticeBoardController::class);
 
+    // route for mandatory disclosures
+    Route::resource('/mandatory-disclosures', MandatoryDisclouserController::class);
+
     Route::get('setting', [SettingController::class, 'edit'])->name('setting.edit');
     Route::put('setting', [SettingController::class, 'update'])->name('setting.update');
 
@@ -156,8 +152,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('/roles', RoleController::class);
     Route::resource('/permission', PermissionController::class)->only(['index']);
 
-    // route for testmonial
-    Route::resource('/testmonial', TestminialController::class);
+    // route for administration
+    Route::get('/administration/director', [AdministrationController::class, 'editDirector'])->name('administration.director.edit');
+    Route::put('/administration/director', [AdministrationController::class, 'updateDirector'])->name('administration.director.edit');
+    Route::get('/administration/principal', [AdministrationController::class, 'editPrincipal'])->name('administration.principal.edit');
+    Route::put('/administration/principal', [AdministrationController::class, 'updatePrincipal'])->name('administration.principal.edit');
+
+    // route for testimonial
+    Route::resource('/testimonial', TestimonialController::class);
 
     // route for user
     Route::put('/user/restore', [UserController::class, 'restore'])->name('user.restore');

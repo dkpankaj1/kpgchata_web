@@ -4,16 +4,22 @@
         <span class="app-menu__label">Dashboard</span>
     </a>
 </li>
-<li>
+{{-- <li>
     <a class="app-menu__item" href="{{ route('admin.registration.index') }}">
         <i class="app-menu__icon fa fa-users"></i>
         <span class="app-menu__label">Admission Registration</span>
     </a>
-</li>
+</li> --}}
 <li>
     <a class="app-menu__item" href="{{ route('admin.notice.index') }}">
         <i class="app-menu__icon fa fa-info-circle"></i>
         <span class="app-menu__label">Notice Board</span>
+    </a>
+</li>
+<li>
+    <a class="app-menu__item" href="{{ route('admin.mandatory-disclosures.index') }}">
+        <i class="app-menu__icon fa fa-file-text"></i>
+        <span class="app-menu__label">Mandatory Disclosures</span>
     </a>
 </li>
 <li>
@@ -48,13 +54,33 @@
             </a>
         </li> --}}
         <li>
-            <a class="treeview-item" href="{{ route('admin.fects.index') }}">
+            <a class="treeview-item" href="{{ route('admin.facts.index') }}">
                 <i class="icon fa fa-circle-o"></i> Fact
             </a>
         </li>
         <li>
-            <a class="treeview-item" href="{{ route('admin.testmonial.index') }}">
+            <a class="treeview-item" href="{{ route('admin.testimonial.index') }}">
                 <i class="icon fa fa-circle-o"></i> Testimonial
+            </a>
+        </li>
+    </ul>
+</li>
+
+<li class="treeview">
+    <a class="app-menu__item" href="#" data-toggle="treeview">
+        <i class="app-menu__icon fa fa-user-circle"></i>
+        <span class="app-menu__label">Administration</span>
+        <i class="treeview-indicator fa fa-angle-right"></i>
+    </a>
+    <ul class="treeview-menu">
+        <li>
+            <a class="treeview-item" href="{{ route('admin.administration.director.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Director
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.administration.principal.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Principal
             </a>
         </li>
     </ul>
@@ -70,16 +96,6 @@
         <li>
             <a class="treeview-item" href="{{ route('admin.about-us.edit') }}">
                 <i class="icon fa fa-circle-o"></i> About Us
-            </a>
-        </li>
-        <li>
-            <a class="treeview-item" href="{{ route('admin.desk.index') }}">
-                <i class="icon fa fa-circle-o"></i> Desk's
-            </a>
-        </li>
-        <li>
-            <a class="treeview-item" href="{{ route('admin.academy-rule.edit') }}">
-                <i class="icon fa fa-circle-o"></i> Academe Rules
             </a>
         </li>
     </ul>
@@ -108,13 +124,28 @@
 <li class="treeview">
     <a class="app-menu__item" href="#" data-toggle="treeview">
         <i class="app-menu__icon fa fa-university"></i>
-        <span class="app-menu__label">Acadene Section</span>
+        <span class="app-menu__label">Academy Section</span>
         <i class="treeview-indicator fa fa-angle-right"></i>
     </a>
     <ul class="treeview-menu">
         <li>
-            <a class="treeview-item" href="{{ route('admin.faculty.index') }}">
+            <a class="treeview-item" href="{{ route('admin.academy.calendar.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Calendar
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.academy.faculty.edit') }}">
                 <i class="icon fa fa-circle-o"></i> Faculty
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.academy.rule.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Academy Rule
+            </a>
+        </li>
+        <li>
+            <a class="treeview-item" href="{{ route('admin.academy.facility.edit') }}">
+                <i class="icon fa fa-circle-o"></i> Facility
             </a>
         </li>
     </ul>

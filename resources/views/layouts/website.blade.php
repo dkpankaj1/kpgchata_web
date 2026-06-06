@@ -183,15 +183,14 @@
                                         <ul class="dropdown">
                                             <li class="@if (Route::currentRouteName() == 'index') active @endif"><a
                                                     href="{{ route('index') }}">Home</a></li>
-                                            <li class="@if (Route::currentRouteName() == 'about') active @endif"><a
+                                            <li class="@if (in_array(Route::currentRouteName(), ['about', 'director-desk', 'principal-desk'])) active @endif"><a
                                                     href="#">About US</a>
                                                 <ul>
                                                     <li><a href="{{ route('about') }}">About</a></li>
-                                                    @foreach ($desk_menu as $desk)
-                                                        <li><a
-                                                                href="{{ route('desk', $desk) }}">{{ $desk->desk }}</a>
-                                                        </li>
-                                                    @endforeach
+                                                    <li><a href="{{ route('director-desk') }}">Director's Desk</a>
+                                                    </li>
+                                                    <li><a href="{{ route('principal-desk') }}">Principal's Desk</a>
+                                                    </li>
                                                 </ul>
                                             </li>
 
@@ -210,30 +209,40 @@
                                                     @endforeach
                                                 </ul>
                                             </li>
-                                            <li class="@if (Route::currentRouteName() == 'academy') active @endif"><a
-                                                    href="#">Academe</a>
+                                            <li class="@if (in_array(Route::currentRouteName(), ['academy-calender', 'faculty', 'academy-rules', 'facility'])) active @endif">
+                                                <a href="#">Academy</a>
                                                 <ul>
-                                                    <li><a href="{{ route('academy-calender') }}">Academe Calender</a>
+                                                    <li><a href="{{ route('academy-calender') }}">Academy Calender</a>
                                                     </li>
-                                                    <li><a href="{{ route('academy-tour') }}">Academe Tour</a></li>
+
                                                     <li><a href="{{ route('faculty') }}">Faculty</a></li>
-                                                    <li><a href="{{ route('academy-rules') }}">Academe Rules</a></li>
+                                                    <li><a href="{{ route('academy-rules') }}">Academy Rules</a></li>
+                                                    <li><a href="{{ route('facility') }}">Facility</a></li>
                                                 </ul>
                                             </li>
 
 
-                                            <li class="@if (Route::currentRouteName() == 'academy') active @endif"><a
-                                                    href="#">Mandatory disclosures</a>
+                                            <li class="@if (Route::currentRouteName() == 'mandatory-disclosures' || Route::currentRouteName() == 'mandatory-disclosures.show') active @endif">
+                                                <a href="#">Mandatory
+                                                    disclosures</a>
                                                 <ul>
-                                                    <li><a href="{{ route('academy-calender') }}">Academe Calender</a>
+                                                    <li>
+                                                        <a href="{{ route('mandatory-disclosures') }}">Show All</a>
                                                     </li>
-                                                    <li><a href="{{ route('academy-tour') }}">Academe Tour</a></li>
-                                                    <li><a href="{{ route('faculty') }}">Faculty</a></li>
-                                                    <li><a href="{{ route('academy-rules') }}">Academe Rules</a></li>
+                                                    @foreach ($disclosure_menu as $disclosure)
+                                                        <li><a
+                                                                href="{{ route('mandatory-disclosures.show', $disclosure) }}">{{ $disclosure->name }}</a>
+                                                        </li>
+                                                    @endforeach
                                                 </ul>
                                             </li>
 
-                                            <li class="@if (Route::currentRouteName() == 'admission') active @endif"><a
+                                            <li class="@if (in_array(Route::currentRouteName(), [
+                                                    'admission-process',
+                                                    'student-instruction',
+                                                    'fee-structure',
+                                                    'admission.registration',
+                                                ])) active @endif"><a
                                                     href="#">Admission</a>
                                                 <ul>
                                                     {{-- <li><a href="{{ route('admission.registration') }}">Apply</a></li> --}}

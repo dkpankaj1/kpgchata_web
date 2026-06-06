@@ -118,6 +118,135 @@
             font-weight: 600;
             background-color: #222c40;
         }
+
+        /* ── Leadership Cards ── */
+        .leadership-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(15, 76, 129, 0.18);
+        }
+
+        .leadership-card__header {
+            background: linear-gradient(135deg, #1e2637 0%, #0f4c81 100%);
+            padding: 36px 24px 48px;
+            text-align: center;
+        }
+
+        .leadership-card__avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 5px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .leadership-card__avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.5s ease;
+        }
+
+        .leadership-card:hover .leadership-card__avatar img {
+            transform: scale(1.08);
+        }
+
+        .leadership-card__avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .leadership-card__body {
+            padding: 20px 24px 28px;
+            text-align: center;
+            margin-top: -28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .leadership-card__name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e2637;
+            margin-bottom: 6px;
+        }
+
+        .leadership-card__role {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f4c81;
+            background: #e8f0fe;
+            padding: 4px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .leadership-card__quote {
+            font-size: 14px;
+            color: #5c6b7a;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .leadership-card__quote .fa-quote-left {
+            color: #0f4c81;
+            opacity: 0.3;
+            margin-right: 6px;
+            font-size: 18px;
+        }
+
+        .leadership-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e2637;
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 2px solid #e8eef5;
+            border-radius: 30px;
+            transition: all 0.25s ease;
+        }
+
+        .leadership-card__link:hover {
+            background: #1e2637;
+            color: #fff;
+            border-color: #1e2637;
+            text-decoration: none;
+        }
+
+        .leadership-card__link .fa-arrow-right {
+            transition: transform 0.25s ease;
+        }
+
+        .leadership-card__link:hover .fa-arrow-right {
+            transform: translateX(4px);
+        }
     </style>
 
     <!-- START IMAGE SLIDER -->
@@ -284,6 +413,92 @@
             </div>
         </div>
 
+        <!-- director & principal section -->
+        @if ($director || $principal)
+            <section class="ttm-row leadership-section clearfix my-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="section-title text-center with-desc clearfix">
+                                <div class="title-header">
+                                    <h5>Our Leadership</h5>
+                                    <h2 class="title">Meet Our <span>Administration</span></h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        @if ($director)
+                            <div class="col-lg-5 col-md-6 mb-4">
+                                <div class="leadership-card">
+                                    <div class="leadership-card__header">
+                                        <div class="leadership-card__avatar">
+                                            @if ($director->avatar)
+                                                <img src="{{ asset($director->avatar) }}"
+                                                    alt="{{ $director->name }}">
+                                            @else
+                                                <div class="leadership-card__avatar-placeholder">
+                                                    <i class="fa fa-user"></i>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="leadership-card__body">
+                                        <h3 class="leadership-card__name">{{ $director->name }}</h3>
+                                        @if ($director->designation)
+                                            <span class="leadership-card__role">{{ $director->designation }}</span>
+                                        @endif
+                                        @if ($director->message)
+                                            <p class="leadership-card__quote">
+                                                <i class="fa fa-quote-left"></i>
+                                                {{ \Illuminate\Support\Str::limit(strip_tags($director->message), 180) }}
+                                            </p>
+                                        @endif
+                                        <a href="{{ route('director-desk') }}" class="leadership-card__link">
+                                            Read More <i class="fa fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                        @if ($principal)
+                            <div class="col-lg-5 col-md-6 mb-4">
+                                <div class="leadership-card">
+                                    <div class="leadership-card__header">
+                                        <div class="leadership-card__avatar">
+                                            @if ($principal->avatar)
+                                                <img src="{{ asset($principal->avatar) }}"
+                                                    alt="{{ $principal->name }}">
+                                            @else
+                                                <div class="leadership-card__avatar-placeholder">
+                                                    <i class="fa fa-user"></i>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="leadership-card__body">
+                                        <h3 class="leadership-card__name">{{ $principal->name }}</h3>
+                                        @if ($principal->designation)
+                                            <span class="leadership-card__role">{{ $principal->designation }}</span>
+                                        @endif
+                                        @if ($principal->message)
+                                            <p class="leadership-card__quote">
+                                                <i class="fa fa-quote-left"></i>
+                                                {{ \Illuminate\Support\Str::limit(strip_tags($principal->message), 180) }}
+                                            </p>
+                                        @endif
+                                        <a href="{{ route('principal-desk') }}" class="leadership-card__link">
+                                            Read More <i class="fa fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </section>
+        @endif
+
         <!-- best student -->
         {{-- <section class="only-testimonial-section  bg-img8 clearfix p-3">
             <div class="container">
@@ -346,7 +561,7 @@
             <div class="container">
                 <!-- row -->
                 <div class="row">
-                    @foreach ($fects as $fact)
+                    @foreach ($facts as $fact)
                         <div class="col-md-3 col-sm-6">
                             <!--  ttm-icon -->
                             <div class="ttm-fid inside ttm-fid-view-topicon">
@@ -449,7 +664,7 @@
                         <!-- section title -->
                         <div class="section-title with-desc text-center clearfix">
                             <div class="title-header">
-                                <h5>Testmonial</h5>
+                                <h5>Testimonial</h5>
                                 <h2 class="title">What People Say About
                                     <span>{{ strip_tags($site_name['body']) }}</span>
                                 </h2>
@@ -462,7 +677,7 @@
                     <div class="col-md-8 offset-md-2">
                         <div class="testimonial-slide style1 owl-carousel pt-0" data-item="1" data-nav="false"
                             data-dots="false" data-auto="false">
-                            @foreach ($testmonials as $testmonial)
+                            @foreach ($testimonials as $testimonial)
                                 <!-- testimonials -->
                                 <div class="testimonials text-center">
                                     <div class="testimonial-content">
@@ -470,22 +685,21 @@
                                         <div class="testimonial-avatar">
                                             <div class="testimonial-img">
                                                 <!-- testimonials-img -->
-                                                <img class="img-center"
-                                                    src="{{ $testmonial->getFirstMediaUrl('avatar', 'avatar') }}"
+                                                <img class="img-center" src="{{ asset($testimonial->avatar) }}"
                                                     alt="testimonial-img">
                                             </div>
                                         </div>
-                                        {!! $testmonial->msg !!}
+                                        {!! $testimonial->msg !!}
                                         <div class="ttm-ratting-star">
                                             @for ($count = 1; $count <= 5; $count++)
-                                                @if ($count <= $testmonial->rating)
+                                                @if ($count <= $testimonial->rating)
                                                     <i class="fa fa-star"></i>
                                                 @endif
                                             @endfor
                                         </div>
                                         <div class="testimonial-caption">
                                             <!-- testimonials-caption -->
-                                            <h6>{{ $testmonial->name }}</h6>
+                                            <h6>{{ $testimonial->name }}</h6>
                                         </div>
                                     </div>
                                 </div>

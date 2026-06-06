@@ -2,9 +2,9 @@
 
 namespace App\Providers;
 
-use App\Models\DeskMsg;
 use App\Models\Gallery;
 use App\Models\GeneralSetting;
+use App\Models\MandatoryDisclosures;
 use App\Models\Setting;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
         View::share('about_our_academy', GeneralSetting::select('body')->where('slug', 'about-our-academy')->first());
 
         View::share('gallerye_menu', Gallery::latest()->get());
-        View::share('desk_menu',  DeskMsg::all());
+        View::share('disclosure_menu', MandatoryDisclosures::where('is_publish', true)->get());
         View::share('setting', Setting::first());
     }
 }
